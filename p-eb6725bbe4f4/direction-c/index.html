@@ -48,9 +48,9 @@ main{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 </main>
 </div>
 <script src="assets/core.js"></script><script src="assets/data.js"></script>
-<script src="assets/screens-a.js"></script><script src="assets/screens-b.js"></script><script src="assets/screens-c.js"></script><script src="assets/screens-d.js"></script>
+<script src="assets/screens-a.js"></script><script src="assets/screens-b.js"></script><script src="assets/screens-c.js"></script><script src="assets/screens-d.js"></script><script src="assets/screens-e.js"></script>
 <script>
-const ROLE_ORDER=[['auth','Auth & access'],['customer','Customer / buyer (+ branch approver)'],['sales','Salesperson'],['van','Sales + delivery (van)'],['driver','Delivery driver'],['store','Storekeeper'],['accountant','Accountant'],['admin','Admin / manager']];
+const ROLE_ORDER=[['auth','Auth & access'],['customer','Customer / buyer (+ branch approver)'],['cashier','Cashier · cash book'],['manager','Manager (approver)'],['sales','Salesperson'],['van','Sales + delivery (van)'],['driver','Delivery driver'],['store','Storekeeper'],['accountant','Accountant'],['admin','Admin']];
 const EXTRA={sales:['c360'],accountant:['c360'],admin:['c360','a-zoho'],van:['d-sync']};
 var st={r:'customer',s:'b-hub',st:'default',v:'',l:'',p:'pwa',vp:'mobile'};
 try{ st.l=localStorage.getItem('mf.lang')||'' }catch(e){}

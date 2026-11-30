@@ -21,7 +21,7 @@ const LROLE={sales:'sales',van:'van',driver:'driver',store:'store',acct:'acct',a
 const SELLER={seller:'s.welcome',erp:'s.conn',sadmin:'a.sellers'};
 const TH=[
  {id:'redesign-v3',num:1,g:'t',e:'live',n:['Calm Commerce · v3','التجارة الهادئة · الإصدار 3'],tag:['Approved','معتمد'],m:Object.assign({},LIVE,{mgr:'m.inbox'})},
- {id:'direction-c',num:2,g:'t',e:'c',seller:1,n:['Direction C · Role Command Hubs','الاتجاه C · لوحات قيادة حسب الدور'],m:Object.assign({login:'auth/auth-phone',home:'customer/b-hub',catalog:'customer/b-catalog',cart:'customer/b-cart',orders:'customer/b-orders',credit:'customer/b-credit-status',sales:'sales/s-hub',van:'van/v-hub',driver:'driver/d-hub',store:'store/k-hub',acct:'accountant/a-hub',admin:'admin/m-hub',drive:'customer/b-drive',theme:'customer/b-theme'},SELLER)},
+ {id:'direction-c',num:2,g:'t',e:'c',seller:1,n:['Direction C · Role Command Hubs','الاتجاه C · لوحات قيادة حسب الدور'],m:Object.assign({login:'auth/auth-phone',home:'customer/b-hub',catalog:'customer/b-catalog',cart:'customer/b-cart',orders:'customer/b-orders',credit:'customer/b-credit-status',sales:'sales/s-hub',van:'van/v-hub',driver:'driver/d-hub',store:'store/k-hub',acct:'accountant/a-hub',admin:'admin/m-hub',mgr:'manager/mgr-inbox',rewards:'customer/re-home',hub:'customer/bh-home',cashbook:'cashier/cb-today',care:'customer/cc-home',drive:'customer/b-drive',theme:'customer/b-theme'},SELLER)},
  {id:'theme-fresh-market',num:3,g:'t',e:'live',seller:1,n:['Fresh Market','السوق الطازج'],m:Object.assign({},LIVE,SELLER,{mgr:'m.inbox'})},
  {id:'theme-pro-ops',num:4,g:'t',e:'live',n:['Pro Ops','العمليات الاحترافية'],m:Object.assign({},LIVE,{mgr:'m.inbox'})},
  {id:'direction-a-v2',num:5,g:'t',e:'a',ids:null,n:['Direction A v2 · Reorder-first','الاتجاه A الإصدار 2 · إعادة الطلب أولًا'],m:Object.assign({},AM,{rewards:'h.rewards',hub:'h.hub',cashbook:'cb.today'})}
@@ -65,7 +65,12 @@ function here(){
     return {mod:byA[a]||pre(id),key:id,eng:'live',studio:PAGE==='index.html'}; }
   if(cur.e==='c'){ const p=new URLSearchParams(location.hash.slice(1)); const r=p.get('r')||'customer', s=p.get('s')||'';
     if(s==='b-drive') return {mod:'drive',eng:'c',studio:PAGE==='index.html'}; if(s==='b-theme') return {mod:'theme',eng:'c',studio:PAGE==='index.html'};
-    const byR={auth:'login',customer:/catalog|product/.test(s)?'catalog':/cart|checkout/.test(s)?'cart':/order/.test(s)?'orders':/credit|finance|nafith/.test(s)?'credit':'home',sales:'sales',van:'van',driver:'driver',store:'store',accountant:'acct',admin:'admin'};
+    if(/^re-/.test(s)) return {mod:'rewards',eng:'c',studio:PAGE==='index.html'};
+    if(/^bh-/.test(s)) return {mod:'hub',eng:'c',studio:PAGE==='index.html'};
+    if(/^cb-/.test(s)||r==='cashier') return {mod:'cashbook',eng:'c',studio:PAGE==='index.html'};
+    if(/^cc-/.test(s)) return {mod:'care',eng:'c',studio:PAGE==='index.html'};
+    if(/^mgr-/.test(s)||r==='manager') return {mod:'mgr',eng:'c',studio:PAGE==='index.html'};
+    const byR={auth:'login',customer:/catalog|product/.test(s)?'catalog':/cart|checkout/.test(s)?'cart':/order/.test(s)?'orders':/credit|finance|nafith/.test(s)?'credit':'home',sales:'sales',van:'van',driver:'driver',store:'store',accountant:'acct',admin:'admin',cashier:'cashbook',manager:'mgr'};
     return {mod:byR[r]||'home',eng:'c',studio:PAGE==='index.html'}; }
   if(cur.e==='k'){ const s=new URLSearchParams(location.hash.slice(1)).get('s')||'home'; return {mod:s==='c360'?'sales':s==='cart'?'cart':'home'}; }
   const id=hq().id; if(id==='c.drive') return {mod:'drive',key:id,eng:'b'}; if(id==='c.theme') return {mod:'theme',key:id,eng:'b'}; if(THEME==='business-hub') return {mod:/^bh\.(daybook|open|handover|close)/.test(id)?'cashbook':id==='st.admin'?'admin':id.startsWith('st.')?'sales':'hub'};

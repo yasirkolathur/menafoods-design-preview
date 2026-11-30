@@ -151,7 +151,7 @@ const THEMES=[
   name:["Calm Commerce · v3","التجارة الهادئة · الإصدار 3"],
   d:["The approved full-app mode: ordering, credit, rewards, Business Hub and every staff role. Phase 2 is being built on this structure.","النمط المعتمد للتطبيق كاملًا: الطلب والائتمان والمكافآت ومركز الأعمال وكل أدوار الموظفين. المرحلة 2 تُبنى على هذا الهيكل."],
   proto:1},
- {num:2,id:"direction-c",seller:1,href:"direction-c/index.html",n:60,badges:[],
+ {num:2,id:"direction-c",seller:1,href:"direction-c/index.html",n:82,badges:[],
   name:["Direction C · Role Command Hubs","الاتجاه C · لوحات قيادة حسب الدور"],
   d:["A command hub for each role. This is the approved seller direction, and its seller app is the visual reference for every mode.","لوحة قيادة لكل دور. هذا هو اتجاه البائع المعتمد، وتطبيق البائع فيه هو المرجع البصري لكل الأنماط."]},
  {num:3,live:1,id:"theme-fresh-market",seller:1,href:"theme-fresh-market/index.html",n:194,badges:[],
@@ -186,12 +186,12 @@ function appsFor(t){
       customer:{href:cH("customer","b-hub")}, seller:{href:sellC()}, driver:{href:cH("driver","d-hub")},
       sales:{href:cH("sales","s-hub")}, admin:{href:cH("admin","m-hub")}, store:{href:cH("store","k-hub")},
       acct:{href:cH("accountant","a-hub")}, van:{href:cH("van","v-hub")},
-      mgr:{href:liveH("redesign-v3","m.inbox","mgr"),via:"v3"},
-      cashier:{href:liveH("redesign-v3","cb.today","cashier"),via:"v3"},
-      rewards:{href:liveH("redesign-v3","re.home","owner"),via:"v3"},
-      hub:{href:liveH("redesign-v3","bh.home","owner"),via:"v3"},
-      expenses:{href:liveH("redesign-v3","bh.expenses","owner"),via:"v3"},
-      care:{href:liveH("redesign-v3","cc.home","owner"),via:"v3"},
+      mgr:{href:cH("manager","mgr-inbox")},
+      cashier:{href:cH("cashier","cb-today")},
+      rewards:{href:cH("customer","re-home")},
+      hub:{href:cH("customer","bh-home")},
+      expenses:{href:cH("customer","bh-expenses")},
+      care:{href:cH("customer","cc-home")},
       erp:{href:erpC()}
     };
   }
