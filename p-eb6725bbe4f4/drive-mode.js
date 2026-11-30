@@ -8,7 +8,7 @@
    - Web app (PWA): browsers cannot see car or Bluetooth audio connections, so Automatic can only SUGGEST
      Drive Mode when location shows driving speed (needs location permission), or the user turns it on.
    - Voice never orders, pays, confirms deliveries, changes stock or approves. Answers here are samples.
-   Works in: 4 working themes (MF runtime), Direction B (Smart Basket) and Direction C (Role Hubs).
+   Works in: the live modes (MF runtime) and Direction C (Role Hubs).
    Mobbin references: see /research/drive-mode-spec.md (engineer spec). */
 (function(){
 'use strict';
@@ -403,7 +403,7 @@ function viewHTML(v){
   return null;
 }
 
-/* ---- MF runtime renderer (3 working themes) ---- */
+/* ---- MF runtime renderer (live modes) ---- */
 /* mode picker in each theme's own idiom: v3/B = list radios, Pro Ops = segmented control, Fresh = selectable cards, C = action tiles */
 const PICK={pro:'seg',fresh:'cards',c:'tiles'}[THEME]||'';
 function pickHTML(sec){ const k=PICK, MI={off:'off',on:'mic',auto:'car'};

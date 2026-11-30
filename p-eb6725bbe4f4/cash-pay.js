@@ -1,4 +1,4 @@
-/* MENAFoods · Pay by hand to staff + Theme in Settings (design preview, SAMPLE DATA ONLY).
+/* MENAFoods · Pay by hand to staff + Mode in Settings (design preview, SAMPLE DATA ONLY).
    Customer pay screen: one more method, "Pay by hand to MENAFoods staff".
    The option is offered only when the account has an assigned salesperson
    (live: /v1/me → account.salesperson | sales_person | assigned_salesperson, or me.salesperson;
@@ -357,39 +357,38 @@ function themeHref(id){
   const L=qs.get('lang')||qs.get('l')||(arLang()?'ar':'en');
   const role=qs.get('role')||'owner';
   const base='../'+id+'/';
-  if(id==='direction-b') return base+'index.html#/c.theme?lang='+L;
   if(id==='direction-c') return base+'app.html#r=customer&s=b-theme&l='+L;
-  if(id==='direction-a'||id==='direction-a-v2') return base+'index.html#/b.home?lang='+L;
+  if(id==='direction-a-v2') return base+'index.html#/b.home?lang='+L;
   const screen='set.theme';
   return base+'app.html#/'+screen+'?lang='+L+'&role='+role;
 }
 const THEME_LIST=[
-  ['redesign-v3','Calm Commerce · v3','التجارة الهادئة · الإصدار 3'],
-  ['theme-pro-ops','Pro Ops','العمليات الاحترافية'],
-  ['theme-fresh-market','Fresh Market','السوق الطازج'],
-  ['direction-b','Direction B · Smart Basket','الاتجاه B · السلة الذكية'],
-  ['direction-c','Direction C · Role Command Hubs','الاتجاه C · لوحات قيادة حسب الدور']
+  ['redesign-v3','1 · Calm Commerce · v3','1 · التجارة الهادئة · الإصدار 3'],
+  ['direction-c','2 · Direction C · Role Command Hubs','2 · الاتجاه C · لوحات قيادة حسب الدور'],
+  ['theme-fresh-market','3 · Fresh Market','3 · السوق الطازج'],
+  ['theme-pro-ops','4 · Pro Ops','4 · العمليات الاحترافية'],
+  ['direction-a-v2','5 · Direction A v2 · Reorder-first','5 · الاتجاه A الإصدار 2 · إعادة الطلب أولًا']
 ];
 function currentThemeId(){
-  const ids=['theme-fresh-market','theme-pro-ops','redesign-v3','direction-a-v2','direction-a','direction-b','direction-c'];
+  const ids=['redesign-v3','direction-c','theme-fresh-market','theme-pro-ops','direction-a-v2'];
   const path=String(location.pathname||'');
   for(let i=0;i<ids.length;i++){ const id=ids[i]; if(path.indexOf('/'+id+'/')>-1||path.endsWith('/'+id)||new RegExp('/'+id+'([/?#]|$)').test(path)) return id; }
   if(window.MFSwitch&&typeof MFSwitch.THEME==='string'&&ids.indexOf(MFSwitch.THEME)>-1) return MFSwitch.THEME;
   const m=path.match(/p-eb6725bbe4f4\/([^/]+)/); return (m&&ids.indexOf(m[1])>-1)?m[1]:''; }
 function registerThemeMF(){ const MF=window.MF; if(!MF||!MF.S||MF.SCR['set.theme']) return;
   const H=MF.H;
-  MF.S('set.theme',{a:'settings',r:ALL_ROLES,t:['Theme','الثيم'],back:'more',noSeg:true,
+  MF.S('set.theme',{a:'settings',r:ALL_ROLES,t:['Mode','النمط'],back:'more',noSeg:true,
     render:function(){ const L=arLang()?'ar':'en'; const cur=currentThemeId();
       const rows=THEME_LIST.map(([id,en,ar])=>{
         const on=id===cur; const href=themeHref(id);
         const inner=H.row({ic:on?'check':'grid',tone:on?'brand':'',t:L==='ar'?ar:en,s:on?T('Current','الحالي'):''});
         return String(inner).replace(/^<div /,'<a href="'+String(href).replace(/"/g,'&quot;')+'" ').replace(/<\/div>\s*$/,'</a>');
       }).join('');
-      return H.sec(T('App theme','ثيم التطبيق'),H.note(T('Keeps this screen, your language and your role.','يحافظ على هذه الشاشة ولغتك ودورك.'))+rows,{raw:true}); }});
+      return H.sec(T('App mode','نمط التطبيق'),H.note(T('Keeps this screen, your language and your role. Only the layout changes; features stay the same.','يحافظ على هذه الشاشة ولغتك ودورك. يتغير التخطيط فقط؛ الميزات تبقى كما هي.'))+rows,{raw:true}); }});
   const acc=MF.SCR['set.account'];
   if(acc&&typeof acc.render==='function'&&!acc.__mfth){ acc.__mfth=true; const r0=acc.render;
     acc.render=function(){ const out=r0.apply(this,arguments);
-      const row=H.row({ic:'grid',tone:'brand',t:T('Theme','الثيم'),s:(THEME_LIST.find(x=>x[0]===currentThemeId())||['','Theme','الثيم'])[arLang()?2:1],go:'set.theme'});
+      const row=H.row({ic:'grid',tone:'brand',t:T('Mode','النمط'),s:(THEME_LIST.find(x=>x[0]===currentThemeId())||['','Mode','النمط'])[arLang()?2:1],go:'set.theme'});
       const add=h=>{ if(typeof h!=='string'||h.indexOf('set.theme')>-1) return h;
         const mark=MF.href('set.prefs'); const i=h.indexOf('href="'+mark+'"');
         if(i>-1){ const start=h.lastIndexOf('<a',i); if(start>-1) return h.slice(0,start)+row+h.slice(start); }
@@ -399,7 +398,7 @@ function registerThemeMF(){ const MF=window.MF; if(!MF||!MF.S||MF.SCR['set.theme
       return out; }; }
   const prefs=MF.SCR['set.prefs'];
   if(prefs&&typeof prefs.render==='function'&&!prefs.__mfth){ prefs.__mfth=true; const r0=prefs.render;
-    prefs.render=function(){ const top=H.sec(T('App theme','ثيم التطبيق'),H.rows([{ic:'grid',tone:'brand',t:T('Theme','الثيم'),s:T('Switch theme','تغيير النمط'),go:'set.theme'}]));
+    prefs.render=function(){ const top=H.sec(T('App mode','نمط التطبيق'),H.rows([{ic:'grid',tone:'brand',t:T('Mode','النمط'),s:T('Switch mode','تغيير النمط'),go:'set.theme'}]));
       const out=r0.apply(this,arguments);
       if(typeof out==='string') return out.indexOf('set.theme')>-1?out:top+out;
       if(out&&typeof out.b==='string'&&out.b.indexOf('set.theme')<0) out.b=top+out.b;
@@ -480,14 +479,14 @@ function registerB(){ if(typeof screen!=='function') return;
   });
   }
   if(!(typeof SC!=='undefined'&&SC['c.theme'])){
-    screen('c.theme',{role:'customer',en:'Theme',ar:'الثيم',nav:'c.profile',back:'c.profile',layout:'list',
-      render:function(){ const cur=currentThemeId(); let h='<h1 style="margin:8px 0 12px;font-size:22px">'+esc(T('Theme','الثيم'))+'</h1><div class="list">';
+    screen('c.theme',{role:'customer',en:'Mode',ar:'النمط',nav:'c.profile',back:'c.profile',layout:'list',
+      render:function(){ const cur=currentThemeId(); let h='<h1 style="margin:8px 0 12px;font-size:22px">'+esc(T('Mode','النمط'))+'</h1><div class="list">';
         THEME_LIST.forEach(([id,en,ar])=>{ const on=id===cur; h+='<a class="li" href="'+esc(themeHref(id))+'"><div class="sp"><div class="b">'+esc(arLang()?ar:en)+'</div>'+(on?'<div class="small muted">'+esc(T('Current','الحالي'))+'</div>':'')+'</div></a>'; });
         return h+'</div>'; }});
   }
   wrapBScreen('c.profile',html=>{
     if(!html||html.indexOf('c.theme')>-1) return html;
-    const row='<div class="li" data-act="go:c.theme"><div class="sp"><div class="b">'+esc(T('Theme','الثيم'))+'</div><div class="small muted">'+esc((THEME_LIST.find(x=>x[0]===currentThemeId())||['','Theme','الثيم'])[arLang()?2:1])+'</div></div></div>';
+    const row='<div class="li" data-act="go:c.theme"><div class="sp"><div class="b">'+esc(T('Mode','النمط'))+'</div><div class="small muted">'+esc((THEME_LIST.find(x=>x[0]===currentThemeId())||['','Mode','النمط'])[arLang()?2:1])+'</div></div></div>';
     const j=html.indexOf('data-act="go:a.lang"');
     if(j>-1){ let start=html.lastIndexOf('<div class="li"',j); if(start<0) start=j; /* insert after this li */ const end=html.indexOf('</div>', html.indexOf('</div>', html.indexOf('</div>', start)+1)+1); if(end>-1) return html.slice(0,end+6)+row+html.slice(end+6); }
     return html.replace('<div class="list">','<div class="list">'+row);
@@ -564,8 +563,8 @@ function registerC(){ if(typeof SCREENS==='undefined'||typeof R!=='function') re
   });
   }
   if(!SCREENS.some(s=>s.id==='b-theme')){
-    R({id:'b-theme',role:'customer',nav:'more',title:['Theme','الثيم'],kind:'list',back:'b-profile',
-      render:function(){ const cur=currentThemeId(); let h='<h1 style="margin:8px 0 12px;font-size:22px">'+esc(T('Theme','الثيم'))+'</h1><div class="list">';
+    R({id:'b-theme',role:'customer',nav:'more',title:['Mode','النمط'],kind:'list',back:'b-profile',
+      render:function(){ const cur=currentThemeId(); let h='<h1 style="margin:8px 0 12px;font-size:22px">'+esc(T('Mode','النمط'))+'</h1><div class="list">';
         THEME_LIST.forEach(([id,en,ar])=>{ const on=id===cur; h+='<a class="li" href="'+esc(themeHref(id))+'"><div class="grow"><b>'+esc(arLang()?ar:en)+'</b>'+(on?'<div class="small muted">'+esc(T('Current','الحالي'))+'</div>':'')+'</div></a>'; });
         return h+'</div>'; }});
   }
@@ -573,7 +572,7 @@ function registerC(){ if(typeof SCREENS==='undefined'||typeof R!=='function') re
   if(prof&&typeof prof.render==='function'&&!prof.__mfth){ prof.__mfth=true; const r0=prof.render;
     prof.render=function(){ const html=String(r0.apply(this,arguments)||'');
       if(html.indexOf('b-theme')>-1) return html;
-      const row='<a class="li" data-go="b-theme"><div class="grow"><b>'+esc(T('Theme','الثيم'))+'</b><div class="small muted">'+esc((THEME_LIST.find(x=>x[0]===currentThemeId())||['','Theme','الثيم'])[arLang()?2:1])+'</div></div></a>';
+      const row='<a class="li" data-go="b-theme"><div class="grow"><b>'+esc(T('Mode','النمط'))+'</b><div class="small muted">'+esc((THEME_LIST.find(x=>x[0]===currentThemeId())||['','Mode','النمط'])[arLang()?2:1])+'</div></div></a>';
       const i=html.indexOf('data-go="auth-lang"');
       if(i>-1){ const end=html.indexOf('</a>',i); if(end>-1) return html.slice(0,end+4)+row+html.slice(end+4); }
       return html.replace('<div class="list">','<div class="list">'+row); }; }

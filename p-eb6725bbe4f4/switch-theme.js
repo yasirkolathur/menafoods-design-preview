@@ -1,7 +1,8 @@
-/* MENAFoods design preview · "Switch theme / تغيير النمط" control. SAMPLE DATA ONLY.
-   One persistent control on every screen: opens a theme picker that keeps the current
+/* MENAFoods design preview · "Switch mode / pages / تغيير النمط / الصفحات" control. SAMPLE DATA ONLY.
+   One persistent control on every screen: opens a mode picker that keeps the current
    screen (or the closest module) and the current language, lists the modules of the
-   current theme, and links back to the theme selection page. No network calls. */
+   current mode (linking out, labelled, when a feature lives in another mode), and links
+   back to the mode selection page. No network calls. */
 (function(){
 'use strict';
 if(window.__mfSwitch||window.top!==window) return; window.__mfSwitch=true;
@@ -9,25 +10,35 @@ const me=document.currentScript&&document.currentScript.src||'';
 const BASE=me?me.replace(/[^/]*$/,''):location.href.replace(/p-eb6725bbe4f4\/.*$/,'p-eb6725bbe4f4/');
 const rel=location.href.split(/[?#]/)[0].slice(BASE.length); // e.g. direction-b/seller.html
 const parts=rel.split('/'); const FOLDER=parts[0]||''; const SUB=parts.length>2?parts[1]:''; let PAGE=parts[parts.length-1]||'index.html';
-const THEME=SUB==='concepts'?'v3-concepts':FOLDER;
+const FOLDER_MODE=SUB==='concepts'?'v3-concepts':FOLDER;
+const MODULE_HOST={'rewards-earn':'redesign-v3','business-hub':'redesign-v3','v3-concepts':'redesign-v3','direction-a':'direction-a-v2','direction-b':'direction-c'};
+const THEME=MODULE_HOST[FOLDER_MODE]||FOLDER_MODE;
+const MODULE_PAGE=MODULE_HOST[FOLDER_MODE]?FOLDER_MODE:'';
 const A_IDS='auth.signin auth.otp auth.picker auth.lang b.home b.catalog b.product b.cart b.checkout b.submitted b.approvalReq b.approverInbox b.orders b.orderDetail b.finance b.creditApp b.creditStatus b.branches b.notifications b.profile s.customers s.visit s.order s.suggestions s.creditReview s.targets v.route v.stock v.sale v.collect v.pod d.route d.stop d.pod d.failed d.returns d.sync k.picklist k.pick k.shortage k.dispatch k.receiving a.approvals a.zoho a.aging a.holds a.collections a.statements m.approvals m.users m.rules m.catalog m.settings m.audit c.360'.split(' ');
-const LIVE={login:'app.login',home:'b.home',catalog:'b.catalog',cart:'b.cart',orders:'b.orders',credit:'b.credit',sales:'s.today',van:'v.route',driver:'d.route',store:'k.lists',acct:'a.inbox',admin:'ad.overview',rewards:'re.home',hub:'bh.home',cashbook:'cb.today',care:'cc.home',drive:'set.drive',theme:'set.theme'};
+const LIVE={login:'app.login',home:'b.home',catalog:'b.catalog',cart:'b.cart',orders:'b.orders',credit:'b.credit',sales:'s.today',van:'v.route',driver:'d.route',store:'k.lists',acct:'a.inbox',admin:'ad.overview',mgr:'m.inbox',rewards:'re.home',hub:'bh.home',cashbook:'cb.today',care:'cc.home',drive:'set.drive',theme:'set.theme'};
 const AM={login:'auth.signin',home:'b.home',catalog:'b.catalog',cart:'b.cart',orders:'b.orders',credit:'b.creditStatus',sales:'s.customers',van:'v.route',driver:'d.route',store:'k.picklist',acct:'a.approvals',admin:'m.approvals'};
-const LROLE={sales:'sales',van:'van',driver:'driver',store:'store',acct:'acct',admin:'admin',cashbook:'cashier',home:'owner',catalog:'owner',cart:'owner',orders:'owner',credit:'owner',rewards:'owner',hub:'owner'};
+const LROLE={sales:'sales',van:'van',driver:'driver',store:'store',acct:'acct',admin:'admin',mgr:'mgr',cashbook:'cashier',home:'owner',catalog:'owner',cart:'owner',orders:'owner',credit:'owner',rewards:'owner',hub:'owner'};
 const SELLER={seller:'s.welcome',erp:'s.conn',sadmin:'a.sellers'};
 const TH=[
- {id:'redesign-v3',g:'t',e:'live',n:['Calm Commerce · v3','التجارة الهادئة · الإصدار 3'],tag:['Approved','معتمد'],m:LIVE},
- {id:'theme-pro-ops',g:'t',e:'live',n:['Pro Ops','العمليات الاحترافية'],m:LIVE},
- {id:'theme-fresh-market',g:'t',e:'live',seller:1,n:['Fresh Market','السوق الطازج'],m:Object.assign({},LIVE,SELLER)},
- {id:'direction-a-v2',g:'t',e:'a',ids:null,n:['Direction A v2 · Reorder-first','الاتجاه A الإصدار 2'],m:Object.assign({},AM,{rewards:'h.rewards',hub:'h.hub',cashbook:'cb.today'})},
- {id:'direction-a',g:'t',e:'a',ids:A_IDS,n:['Direction A · Quiet Pro','الاتجاه A · احترافي هادئ'],m:AM},
- {id:'direction-b',g:'t',e:'b',seller:1,n:['Direction B · Smart Basket','الاتجاه B · السلة الذكية'],m:Object.assign({login:'a.signin',home:'c.home',catalog:'c.catalog',cart:'c.cart',orders:'c.orders',credit:'c.credit',sales:'s.customers',van:'v.route',driver:'d.route',store:'k.picklist',acct:'a.approvals',admin:'m.approvals',drive:'c.drive',theme:'c.theme'},SELLER)},
- {id:'direction-c',g:'t',e:'c',seller:1,n:['Direction C · Role Command Hubs','الاتجاه C · لوحات قيادة حسب الدور'],m:Object.assign({login:'auth/auth-phone',home:'customer/b-hub',catalog:'customer/b-catalog',cart:'customer/b-cart',orders:'customer/b-orders',credit:'customer/b-credit-status',sales:'sales/s-hub',van:'van/v-hub',driver:'driver/d-hub',store:'store/k-hub',acct:'accountant/a-hub',admin:'admin/m-hub',drive:'customer/b-drive',theme:'customer/b-theme'},SELLER)},
- {id:'business-hub',g:'p',e:'a',n:['Business Hub · mini ERP','مركز الأعمال · ERP مصغر'],m:{hub:'bh.home',cashbook:'bh.daybook',sales:'st.portfolio',admin:'st.admin'}},
- {id:'rewards-earn',g:'p',e:'a',n:['Rewards & Earn','المكافآت والربح'],m:{rewards:'re.home',admin:'rm.overview',sales:'rs.earn'}},
- {id:'v3-concepts',g:'p',e:'k',n:['Calm Commerce · first concept','التجارة الهادئة · المفهوم الأول'],m:{home:'home',cart:'cart',sales:'c360'}}
+ {id:'redesign-v3',num:1,g:'t',e:'live',n:['Calm Commerce · v3','التجارة الهادئة · الإصدار 3'],tag:['Approved','معتمد'],m:Object.assign({},LIVE,{mgr:'m.inbox'})},
+ {id:'direction-c',num:2,g:'t',e:'c',seller:1,n:['Direction C · Role Command Hubs','الاتجاه C · لوحات قيادة حسب الدور'],m:Object.assign({login:'auth/auth-phone',home:'customer/b-hub',catalog:'customer/b-catalog',cart:'customer/b-cart',orders:'customer/b-orders',credit:'customer/b-credit-status',sales:'sales/s-hub',van:'van/v-hub',driver:'driver/d-hub',store:'store/k-hub',acct:'accountant/a-hub',admin:'admin/m-hub',drive:'customer/b-drive',theme:'customer/b-theme'},SELLER)},
+ {id:'theme-fresh-market',num:3,g:'t',e:'live',seller:1,n:['Fresh Market','السوق الطازج'],m:Object.assign({},LIVE,SELLER,{mgr:'m.inbox'})},
+ {id:'theme-pro-ops',num:4,g:'t',e:'live',n:['Pro Ops','العمليات الاحترافية'],m:Object.assign({},LIVE,{mgr:'m.inbox'})},
+ {id:'direction-a-v2',num:5,g:'t',e:'a',ids:null,n:['Direction A v2 · Reorder-first','الاتجاه A الإصدار 2 · إعادة الطلب أولًا'],m:Object.assign({},AM,{rewards:'h.rewards',hub:'h.hub',cashbook:'cb.today'})}
 ];
-const MOD={drive:['Drive Mode','وضع القيادة'],login:['Sign in','تسجيل الدخول'],home:['Buyer home','الرئيسية للمشتري'],catalog:['Catalogue','المنتجات'],cart:['Cart & checkout','السلة وإتمام الطلب'],orders:['Orders','الطلبات'],credit:['Credit & invoices','الائتمان والفواتير'],sales:['Salesperson','المندوب'],van:['Van sales','البيع بالفان'],driver:['Delivery driver','سائق التوصيل'],store:['Warehouse','المستودع'],acct:['Accountant · credit desk','المحاسب · مكتب الائتمان'],admin:['Admin','الإدارة'],rewards:['Rewards & Earn','المكافآت والربح'],hub:['Business Hub','مركز الأعمال'],cashbook:['Cash book','دفتر النقدية'],care:['Customer care','خدمة العملاء'],theme:['Theme','الثيم'],seller:['Seller app','تطبيق البائع'],erp:['ERP Connector','موصل ERP'],sadmin:['Marketplace admin','إدارة السوق'],studio:['Design studio · all screens','استوديو التصميم · كل الشاشات']};
+const CANON={
+  seller:{id:'direction-c',route:'s.welcome',seller:1},
+  erp:{id:'direction-c',route:'s.conn',seller:1},
+  sadmin:{id:'direction-c',route:'a.sellers',seller:1},
+  rewards:{id:'redesign-v3',route:'re.home'},
+  hub:{id:'redesign-v3',route:'bh.home'},
+  cashbook:{id:'redesign-v3',route:'cb.today'},
+  care:{id:'redesign-v3',route:'cc.home'},
+  mgr:{id:'redesign-v3',route:'m.inbox'},
+  theme:{id:'redesign-v3',route:'set.theme'}
+};
+const FEATURE_NAV='login home seller driver sales admin store acct mgr van cashbook rewards hub care erp sadmin drive theme studio'.split(' ');
+const MOD={drive:['Drive Mode','وضع القيادة'],login:['Sign in','تسجيل الدخول'],home:['Customer app','تطبيق العميل'],catalog:['Catalogue','المنتجات'],cart:['Cart & checkout','السلة وإتمام الطلب'],orders:['Orders','الطلبات'],credit:['Credit & invoices','الائتمان والفواتير'],sales:['Salesperson','المندوب'],van:['Van sales','البيع بالفان'],driver:['Delivery driver','سائق التوصيل'],store:['Storekeeper','أمين المستودع'],acct:['Accountant','المحاسب'],admin:['Admin','الإدارة'],mgr:['Manager','المدير'],rewards:['Rewards & Earn','المكافآت والربح'],hub:['Business Hub','مركز الأعمال'],cashbook:['Cashier · cash book','أمين الصندوق · دفتر النقدية'],care:['Customer care','خدمة العملاء'],theme:['Mode','النمط'],seller:['Seller app','تطبيق البائع'],erp:['ERP Connector','موصل ERP'],sadmin:['Marketplace admin','إدارة السوق'],studio:['Design studio · all screens','استوديو التصميم · كل الشاشات']};
 const cur=TH.find(t=>t.id===THEME);
 const hq=()=>{ const h=location.hash.replace(/^#\/?/,''); const i=h.indexOf('?'); return {id:i<0?h:h.slice(0,i),q:new URLSearchParams(i<0?'':h.slice(i+1))}; };
 function lang(){
@@ -45,6 +56,8 @@ function lang(){
 }
 /* where am I: {mod, key} where key is an engine-specific route that can be kept exactly */
 function here(){
+  if(MODULE_PAGE==='rewards-earn'){ const id=hq().id||'re.home'; return {mod:'rewards',key:id,eng:'a',via:'redesign-v3'}; }
+  if(MODULE_PAGE==='business-hub'){ const id=hq().id||'bh.home'; return {mod:/^bh\.(daybook|open|handover|close)/.test(id)?'cashbook':id==='st.admin'?'admin':id.startsWith('st.')?'sales':'hub',key:id,eng:'a',via:'redesign-v3'}; }
   if(!cur) return {mod:'home'};
   if(PAGE==='seller.html'){ const id=hq().id||'s.welcome'; return {mod:id.startsWith('s.conn')?'erp':id.startsWith('a.')?'sadmin':'seller',key:location.hash||'#/s.welcome',eng:'mkt'}; }
   if(cur.e==='live'){ const id=hq().id||'b.home'; if(id==='set.drive') return {mod:'drive',key:id,eng:'live',studio:PAGE==='index.html'}; if(id==='set.theme') return {mod:'theme',key:id,eng:'live',studio:PAGE==='index.html'}; const sc=window.MF&&MF.SCR&&MF.SCR[id]; const a=sc&&sc.a;
@@ -101,16 +114,24 @@ function dest(t,h,L){
   if(h.eng==='mkt'&&t.seller) return {href:url(t,h.key.replace(/[?&]lang=[a-z]+/,''),L,{seller:1}),exact:1,mod:h.mod};
   if(h.eng==='live'&&t.e==='live') { const q=hq().q; q.set('lang',L); return {href:BASE+t.id+'/'+(studio?'index.html':'app.html')+'#/'+h.key+'?'+q,exact:1,mod:h.mod}; }
   if(h.eng==='c'&&t.e==='c') { const p=new URLSearchParams(location.hash.slice(1)); p.set('l',L); return {href:BASE+t.id+'/'+PAGE+'#'+p,exact:1,mod:h.mod}; }
-  if(h.eng==='a'&&t.e==='a'&&h.key&&(t.id==='direction-a'||t.id==='direction-a-v2')&&(!t.ids||t.ids.includes(h.key))) { const q=hq().q; q.set('lang',L); return {href:BASE+t.id+'/index.html#/'+h.key+'?'+q,exact:1,mod:h.mod}; }
+  if(h.eng==='a'&&t.e==='a'&&h.key&&t.id==='direction-a-v2'&&(!t.ids||t.ids.includes(h.key))) { const q=hq().q; q.set('lang',L); return {href:BASE+t.id+'/index.html#/'+h.key+'?'+q,exact:1,mod:h.mod}; }
   if(h.eng==='b'&&t.id==='direction-b'&&h.key) { const q=hq().q; q.set('lang',L); return {href:BASE+t.id+'/index.html#/'+h.key+'?'+q,exact:1,mod:h.mod}; }
   let mod=h.mod; if(!t.m[mod]) mod=Object.keys(t.m)[0]==='login'?'home':Object.keys(t.m)[0];
   if(!t.m[mod]) mod=Object.keys(t.m)[0];
   const r=t.m[mod]; const sel=!!SELLER[mod];
   return {href:url(t,r,L,{seller:sel&&t.seller,studio:studio&&!sel}),exact:0,mod};
 }
-function mods(t,L){ // module switcher for theme t
-  const out=Object.keys(t.m).map(k=>({k,href:url(t,t.m[k],L,{seller:!!SELLER[k]&&t.seller})}));
-  if(t.e==='live'||t.e==='c') out.push({k:'studio',href:url(t,t.m.home,L,{studio:1})});
+function viaLabel(id,i){ const t=TH.find(x=>x.id===id); return t?t.n[i]:id; }
+function mods(t,L){ // same feature set in every mode; missing features link to a canonical build
+  const i=L==='ar'?1:0;
+  const out=[];
+  FEATURE_NAV.forEach(k=>{
+    if(k==='studio'){ out.push({k,href:url(t,t.m.home||t.m.login,L,{studio:1}),via:0}); return; }
+    if(t.m[k]){ out.push({k,href:url(t,t.m[k],L,{seller:!!SELLER[k]&&t.seller}),via:0}); return; }
+    const c=CANON[k]; if(!c) return;
+    const src=TH.find(x=>x.id===c.id); if(!src) return;
+    out.push({k,href:url(src,c.route,L,{seller:!!c.seller}),via:c.id});
+  });
   return out;
 }
 /* ---------- UI (shadow DOM so host styles never leak in or out) ---------- */
@@ -149,7 +170,8 @@ a small{display:block;color:#4A5650;font-size:12.5px;font-weight:400}
 .home{background:#0A6B4F;color:#fff;border-color:#0A6B4F;font-weight:700;margin-top:12px}
 .home:hover{background:#085A42}
 .mods{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.mods a{min-height:44px;font-size:14px;font-weight:600}
+.mods a{min-height:44px;font-size:14px;font-weight:600;align-items:flex-start;flex-direction:column;justify-content:center}
+.mods a small{display:block;font-weight:500;color:#4A5650}
 .note{color:#4A5650;font-size:12.5px;margin:16px 0 0}
 @media (prefers-color-scheme:dark){.dlg{background:#151B18;color:#EEF2EF}.x{color:#EEF2EF}.x:hover{background:#26302B}.hd{border-color:#26302B}a{background:#151B18;color:#EEF2EF;border-color:#26302B}a:hover{background:#1B2520;border-color:#3DBE8C}a[aria-current]{background:#14291F;border-color:#3DBE8C}.chk{color:#3DBE8C}a small,h3,.note{color:#A3B0A8}.keep{background:#14291F}.home{background:#3DBE8C;color:#0C100E;border-color:#3DBE8C}.home:hover{background:#56CC9C}.pill{background:#3DBE8C;color:#0C100E}.pill.c{background:#2A2010;color:#F0B35A}}
 @media (prefers-reduced-motion:no-preference){.dlg{animation:in .16s ease-out}@keyframes in{from{opacity:.4;transform:translateX(-12px)}}:host([dir=rtl]) .dlg{animation-name:inr}@keyframes inr{from{opacity:.4;transform:translateX(12px)}}}`;
@@ -160,9 +182,9 @@ let opener=null, lastPlace='';
 function build(){
   const L=lang(), i=L==='ar'?1:0, h=here(); const tr=(en,ar)=>i?ar:en;
   host.setAttribute('dir',i?'rtl':'ltr'); host.setAttribute('lang',L);
-  const lab=tr('Switch UI / pages','تغيير الواجهة / الصفحات');
+  const lab=tr('Switch mode / pages','تغيير النمط / الصفحات');
   const item=t=>{ const d=dest(t,h,L); const isCur=t.id===THEME;
-    return `<li><a href="${esc(d.href)}"${isCur?' aria-current="page"':''} data-theme="${t.id}"><span><span class="t">${esc(t.n[i])}</span><small>${isCur?tr('You are here','أنت هنا'):d.exact?tr('Same screen','نفس الشاشة'):tr('Closest: ','الأقرب: ')+esc(MOD[d.mod][i])}</small></span>${isCur?CHK:''}${t.tag?`<span class="pill">${esc(t.tag[i])}</span>`:d.exact||isCur?'':`<span class="pill c">${tr('Closest','الأقرب')}</span>`}</a></li>`; };
+    return `<li><a href="${esc(d.href)}"${isCur?' aria-current="page"':''} data-theme="${t.id}"><span><span class="t">${t.num?t.num+' · ':''}${esc(t.n[i])}</span><small>${isCur?tr('You are here','أنت هنا'):d.exact?tr('Same screen','نفس الشاشة'):tr('Closest: ','الأقرب: ')+esc(MOD[d.mod][i])}</small></span>${isCur?CHK:''}${t.tag?`<span class="pill">${esc(t.tag[i])}</span>`:d.exact||isCur?'':`<span class="pill c">${tr('Closest','الأقرب')}</span>`}</a></li>`; };
   const ml=mods(cur||TH[0],L);
   const modName=MOD[h.mod]?MOD[h.mod][i]:'';
   root.innerHTML=`<style>${CSS}</style>
@@ -171,11 +193,10 @@ function build(){
   <div class="dlg" id="mfdlg" role="dialog" aria-modal="true" aria-labelledby="mfh">
    <div class="hd"><h2 id="mfh">${esc(lab)}</h2><button class="x" type="button" aria-label="${esc(tr('Close','إغلاق'))}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
    <div class="bd">
-    <p class="keep">${cur?tr('Keeps your screen and language. Now: ','يحافظ على شاشتك ولغتك. الآن: ')+'<b>'+esc(cur.n[i])+'</b>'+(modName?' · '+esc(modName):''):tr('Pick a theme.','اختر نمطًا.')}</p>
-    ${ml.length?`<h3 id="mfm">${esc(tr('Modules in this theme','الوحدات في هذا النمط'))}</h3><div class="mods" role="list" aria-labelledby="mfm">${ml.map(m=>`<a role="listitem" href="${esc(m.href)}" data-mod="${m.k}"${cur&&m.k===h.mod?' aria-current="true"':''}>${esc(MOD[m.k][i])}</a>`).join('')}</div>`:''}
-    <h3 id="mft">${esc(tr('Themes','الأنماط'))}</h3><ul aria-labelledby="mft">${TH.filter(t=>t.g==='t').map(item).join('')}</ul>
-    <h3 id="mfp">${esc(tr('Phase prototypes','نماذج المراحل'))}</h3><ul aria-labelledby="mfp">${TH.filter(t=>t.g==='p').map(item).join('')}</ul>
-    <a class="home" href="${esc(BASE+'index.html?lang='+L)}" data-home="1">${esc(tr('All themes · theme selection page','كل الأنماط · صفحة اختيار النمط'))}</a>
+    <p class="keep">${cur?tr('Keeps your screen and language. Now: ','يحافظ على شاشتك ولغتك. الآن: ')+'<b>'+esc(cur.n[i])+'</b>'+(modName?' · '+esc(modName):''):tr('Pick a mode.','اختر نمطًا.')}</p>
+    ${ml.length?`<h3 id="mfm">${esc(tr('Features in this mode','الميزات في هذا النمط'))}</h3><div class="mods" role="list" aria-labelledby="mfm">${ml.map(m=>`<a role="listitem" href="${esc(m.href)}" data-mod="${m.k}"${cur&&m.k===h.mod&&!m.via?' aria-current="true"':''}>${esc(MOD[m.k][i])}${m.via?`<small>${esc(tr('Opens in ','يُفتح في ')+viaLabel(m.via,i))}</small>`:''}</a>`).join('')}</div>`:''}
+    <h3 id="mft">${esc(tr('Modes','الأنماط'))}</h3><ul aria-labelledby="mft">${TH.map(item).join('')}</ul>
+    <a class="home" href="${esc(BASE+'index.html?lang='+L)}" data-home="1">${esc(tr('All modes · mode selection page','كل الأنماط · صفحة اختيار النمط'))}</a>
     <p class="note">${esc(tr('Design preview · sample data only.','معاينة تصميم · بيانات تجريبية فقط.'))}</p>
    </div></div>`;
   const fab=root.querySelector('.fab'), dlg=root.querySelector('.dlg');
