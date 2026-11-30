@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-th="po">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>MENAFoods · Seller app · Pro Ops</title>
+<link rel="stylesheet" href="assets/mkt.css">
+<style>
+/* Visual parity: Direction C seller tokens. Direction C seller.html is unchanged. */
+@font-face{font-family:"MKT Riyal";src:url(assets/fonts/riyal-sign.ttf) format("truetype");unicode-range:U+20C1}
+@font-face{font-family:"MF Latin";src:url(assets/fonts/IBMPlexSans.ttf) format("truetype");font-weight:100 700;font-display:swap}
+@font-face{font-family:"MF Arabic";src:url(assets/fonts/NotoSansArabic.ttf) format("truetype");font-weight:100 900;font-display:swap}
+:root{--bg:#F3F5F8;--sf:#FFFFFF;--sf2:#E9EEF4;--ln:#E3E8EF;--lns:#8A97AA;--tx:#0F1B2D;--tx2:#3B4A5E;--tx3:#56647A;--br:#0B6E69;--brs:#095C58;--brw:#E6F3F2;--onbr:#fff;--ok:#11683A;--okw:#DDF5E5;--warn:#8A4E05;--warnw:#FEF1D6;--bad:#B42318;--badw:#FDE4E1;--info:#1D4ED8;--infow:#E6EEFE;--focus:#1D4ED8;--r:12px;--ri:8px;--rb:10px;--sh:0 1px 2px rgba(15,27,45,.06),0 2px 8px rgba(15,27,45,.05);--nav:#0F1B2D;--navt:#C9D3E0;--navc:#FFFFFF;--fd:"MF Latin","MF Arabic",system-ui,sans-serif;--fb:"MF Latin","MF Arabic",system-ui,sans-serif;--fa:"MF Arabic","MF Latin",system-ui,sans-serif}
+html[data-mode=dark]{color-scheme:dark;--bg:#0E1520;--sf:#162030;--sf2:#1D2A3D;--ln:#2A384D;--lns:#6B7A90;--tx:#E8EEF6;--tx2:#C3CDDA;--tx3:#9DAABB;--br:#0B6E69;--brs:#5FD0C8;--brw:#10302E;--onbr:#fff;--ok:#6FD69A;--okw:#12301F;--warn:#F4BC5E;--warnw:#35280F;--bad:#FF8A80;--badw:#3B1715;--info:#8EB1FF;--infow:#16244A;--focus:#8EB1FF;--nav:#0A1019;--navt:#C9D3E0;--navc:#FFFFFF;--sh:0 1px 2px rgba(0,0,0,.4)}
+/* Pro Ops personality: denser rows, 3-column tablet/desktop, dark-first (C dark tokens). */
+html[data-th="po"] .pad{padding:6px 12px}
+html[data-th="po"] .sec{margin:6px 12px 12px}
+html[data-th="po"] .kpis{margin:0 12px 8px;gap:6px}
+html[data-th="po"] .row{min-height:48px;padding:8px 12px;gap:10px}
+html[data-th="po"] .top{min-height:52px;padding:4px 8px}
+html[data-th="po"] main{padding:4px 0 16px}
+html[data-th="po"] .money{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+@media(min-width:720px){
+  html[data-th="po"] .kpis{grid-template-columns:repeat(3,1fr)}
+  html[data-th="po"] .cnts{grid-template-columns:repeat(3,1fr)}
+  html[data-th="po"] .tiles{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:1024px){
+  html[data-th="po"] .app:has(>.tabbar){grid-template-columns:200px minmax(0,1fr)}
+  html[data-th="po"] .app:has(>.tabbar)>main{padding:8px 12px 20px}
+  html[data-th="po"] .app:has(>.tabbar)>.tabbar{padding:12px 8px}
+  html[data-th="po"] .app:has(>.tabbar)>.tabbar a{min-height:40px;padding:0 10px;gap:8px;font-size:13px}
+  html[data-th="po"] .kpis{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="mk"></div>
+<noscript>This working preview needs JavaScript.</noscript>
+<script>(function(){var s=new URLSearchParams(location.search);if(s.get("mode"))return;try{var p=null;if(window.localStorage){p=localStorage.getItem("mf-mkt-mode");if(!p){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("mf-mkt-mode")>=0){p=localStorage.getItem(k);break;}}}}if(p==="light"||p==="dark")return;}catch(e){}s.set("mode","dark");var q=s.toString();history.replaceState(null,"",location.pathname+(q?"?"+q:"")+(location.hash||""));})();</script>
+<script src="../data/api-config.js"></script>
+<script src="../data/api.js"></script>
+<script src="assets/mkt.js"></script>
+<script>MK.boot()</script>
+<script src="../vat-display.js" defer></script>
+<script src="../switch-theme.js" defer></script>
+</body>
+</html>

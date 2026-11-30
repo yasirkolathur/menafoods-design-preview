@@ -20,11 +20,11 @@ const AM={login:'auth.signin',home:'b.home',catalog:'b.catalog',cart:'b.cart',or
 const LROLE={sales:'sales',van:'van',driver:'driver',store:'store',acct:'acct',admin:'admin',mgr:'mgr',cashbook:'cashier',home:'owner',catalog:'owner',cart:'owner',orders:'owner',credit:'owner',rewards:'owner',hub:'owner'};
 const SELLER={seller:'s.welcome',erp:'s.conn',sadmin:'a.sellers'};
 const TH=[
- {id:'redesign-v3',num:1,g:'t',e:'live',n:['Calm Commerce · v3','التجارة الهادئة · الإصدار 3'],tag:['Approved','معتمد'],m:Object.assign({},LIVE,{mgr:'m.inbox'})},
+ {id:'redesign-v3',num:1,g:'t',e:'live',seller:1,n:['Calm Commerce · v3','التجارة الهادئة · الإصدار 3'],tag:['Approved','معتمد'],m:Object.assign({},LIVE,SELLER,{mgr:'m.inbox'})},
  {id:'direction-c',num:2,g:'t',e:'c',seller:1,n:['Direction C · Role Command Hubs','الاتجاه C · لوحات قيادة حسب الدور'],m:Object.assign({login:'auth/auth-phone',home:'customer/b-hub',catalog:'customer/b-catalog',cart:'customer/b-cart',orders:'customer/b-orders',credit:'customer/b-credit-status',sales:'sales/s-hub',van:'van/v-hub',driver:'driver/d-hub',store:'store/k-hub',acct:'accountant/a-hub',admin:'admin/m-hub',mgr:'manager/mgr-inbox',rewards:'customer/re-home',hub:'customer/bh-home',cashbook:'cashier/cb-today',care:'customer/cc-home',drive:'customer/b-drive',theme:'customer/b-theme'},SELLER)},
  {id:'theme-fresh-market',num:3,g:'t',e:'live',seller:1,n:['Fresh Market','السوق الطازج'],m:Object.assign({},LIVE,SELLER,{mgr:'m.inbox'})},
- {id:'theme-pro-ops',num:4,g:'t',e:'live',n:['Pro Ops','العمليات الاحترافية'],m:Object.assign({},LIVE,{mgr:'m.inbox'})},
- {id:'direction-a-v2',num:5,g:'t',e:'a',ids:null,n:['Direction A v2 · Reorder-first','الاتجاه A الإصدار 2 · إعادة الطلب أولًا'],m:Object.assign({},AM,{rewards:'h.rewards',hub:'h.hub',cashbook:'cb.today'})}
+ {id:'theme-pro-ops',num:4,g:'t',e:'live',seller:1,n:['Pro Ops','العمليات الاحترافية'],m:Object.assign({},LIVE,SELLER,{mgr:'m.inbox'})},
+ {id:'direction-a-v2',num:5,g:'t',e:'a',seller:1,ids:null,n:['Direction A v2 · Reorder-first','الاتجاه A الإصدار 2 · إعادة الطلب أولًا'],m:Object.assign({},AM,SELLER,{rewards:'h.rewards',hub:'h.hub',cashbook:'cb.today'})}
 ];
 const CANON={
   seller:{id:'direction-c',route:'s.welcome',seller:1},

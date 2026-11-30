@@ -146,6 +146,12 @@ function sellC(){ return "direction-c/seller.html?lang="+L+"#/s.welcome"; }
 function erpC(){ return "direction-c/seller.html?lang="+L+"#/s.conn"; }
 function sellFM(){ return "theme-fresh-market/seller.html?lang="+L+"#/s.welcome"; }
 function erpFM(){ return "theme-fresh-market/seller.html?lang="+L+"#/s.conn"; }
+function sellV3(){ return "redesign-v3/seller.html?lang="+L+"#/s.welcome"; }
+function erpV3(){ return "redesign-v3/seller.html?lang="+L+"#/s.conn"; }
+function sellPO(){ return "theme-pro-ops/seller.html?lang="+L+"#/s.welcome"; }
+function erpPO(){ return "theme-pro-ops/seller.html?lang="+L+"#/s.conn"; }
+function sellA2(){ return "direction-a-v2/seller.html?lang="+L+"#/s.welcome"; }
+function erpA2(){ return "direction-a-v2/seller.html?lang="+L+"#/s.conn"; }
 const THEMES=[
  {num:1,live:1,id:"redesign-v3",href:"redesign-v3/index.html",n:194,badges:["rec","approved"],rec:1,
   name:["Calm Commerce · v3","التجارة الهادئة · الإصدار 3"],
@@ -169,8 +175,8 @@ const DARK=["Dark-first","داكن أولًا"];
 function appsFor(t){
   const id=t.id;
   if(id==="redesign-v3"||id==="theme-pro-ops"||id==="theme-fresh-market"){
-    const seller = id==="theme-fresh-market" ? {href:sellFM()} : {href:sellC(),via:"c"};
-    const erp = id==="theme-fresh-market" ? {href:erpFM()} : {href:erpC(),via:"c"};
+    const seller = id==="theme-fresh-market" ? {href:sellFM()} : id==="theme-pro-ops" ? {href:sellPO()} : {href:sellV3()};
+    const erp = id==="theme-fresh-market" ? {href:erpFM()} : id==="theme-pro-ops" ? {href:erpPO()} : {href:erpV3()};
     return {
       customer:{href:liveH(id,"app.login","")},
       seller, driver:{href:liveH(id,"d.route","driver")}, sales:{href:liveH(id,"s.today","sales")},
@@ -197,13 +203,13 @@ function appsFor(t){
   }
   /* direction-a-v2 */
   return {
-    customer:{href:aH("b.home")}, seller:{href:sellC(),via:"c"}, driver:{href:aH("d.route")},
+    customer:{href:aH("b.home")}, seller:{href:sellA2()}, driver:{href:aH("d.route")},
     sales:{href:aH("s.customers")}, admin:{href:aH("m.approvals")}, store:{href:aH("k.picklist")},
     acct:{href:aH("a.approvals")}, van:{href:aH("v.route")},
     mgr:{href:liveH("redesign-v3","m.inbox","mgr"),via:"v3"},
     cashier:{href:aH("cb.today")}, rewards:{href:aH("h.rewards")}, hub:{href:aH("h.hub")},
     expenses:{href:aH("h.expenses")}, care:{href:liveH("redesign-v3","cc.home","owner"),via:"v3"},
-    erp:{href:erpC(),via:"c"}
+    erp:{href:erpA2()}
   };
 }
 let L=(()=>{const u=new URLSearchParams(location.search).get('lang');if(u==='ar'||u==='en'){try{localStorage.setItem('mfp.lang',u)}catch(e){}return u}try{const s=localStorage.getItem('mfp.lang');if(s)return s}catch(e){}return (navigator.language||'en').toLowerCase().startsWith('ar')?'ar':'en'})();
