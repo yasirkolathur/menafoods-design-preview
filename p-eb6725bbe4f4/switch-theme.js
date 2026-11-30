@@ -84,6 +84,7 @@ function pre(id){
   if(/^[bc]\.(cart|checkout|submitted|approvalReq)/.test(id)) return 'cart';
   if(/^[bc]\.(orders?|orderDetail|track|pod)/.test(id)) return 'orders';
   if(/^[bc]\.(finance|credit|invoice|statement|hold|pay)/.test(id)) return 'credit';
+  if(id==='st.admin') return 'admin';
   if(/^(s|c\.360|st)\./.test(id)||id==='c.360') return 'sales';
   if(/^v\./.test(id)) return 'van'; if(/^d\./.test(id)) return 'driver'; if(/^k\./.test(id)) return 'store';
   if(/^a\./.test(id)) return 'acct'; if(/^(h\.rewards|m\.loyalty|re\.|rx\.|rs\.|rm\.)/.test(id)) return 'rewards';
