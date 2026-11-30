@@ -30,7 +30,7 @@ const FW=(()=>{ if(window.MF&&typeof window.MF.S==='function') return 'mf';
   return ''; })();
 if(!FW) return;
 /* which design direction is hosting us: each gets its own Mobbin-referenced treatment (see THEME CSS below) */
-const THEME=(()=>{ const p=location.pathname; return /theme-souq-modern/.test(p)?'souq':/theme-pro-ops/.test(p)?'pro':/theme-fresh-market/.test(p)?'fresh':/direction-b/.test(p)?'b':/direction-c/.test(p)?'c':'v3'; })();
+const THEME=(()=>{ const p=location.pathname; return /theme-pro-ops/.test(p)?'pro':/theme-fresh-market/.test(p)?'fresh':/direction-b/.test(p)?'b':/direction-c/.test(p)?'c':'v3'; })();
 const markTheme=()=>{ if(document.documentElement.getAttribute('data-dm')!==THEME) document.documentElement.setAttribute('data-dm',THEME); };
 markTheme();
 const gS=()=>{ try{ return S; }catch(e){ return null; } };   /* Direction B / C global state */
@@ -169,26 +169,6 @@ const css=`:root{--dm-brand:var(--c-brand,var(--primary,var(--brand,#0A6B4F)));-
 [data-dm=v3] .mfdm-banner.inline{box-shadow:none}
 @media (min-width:900px){[data-dm=v3] .mfdm-sheet{left:auto;right:0;top:0;bottom:0;transform:none;width:420px;max-height:none;height:100%;border-radius:0;padding-top:16px;animation:mfdmSide .28s cubic-bezier(.05,.7,.1,1)}[data-dm=v3] .mfdm-sheet[dir=rtl]{right:auto;left:0;animation-name:mfdmSideR}[data-dm=v3] .mfdm-sheet .mfdm-grab{display:none}}
 @keyframes mfdmSide{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes mfdmSideR{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
-/* — Souq Modern (Vestiaire Collective · Blue Apron · ZARA · Co–Star): editorial caps labels, outlined square chips, stamped cards — */
-[data-dm=souq] .mfdm-pill{border-radius:4px;background:var(--dm-surface);color:var(--dm-brand-text);border:1.5px solid var(--dm-brand);box-shadow:none;text-transform:uppercase;letter-spacing:.08em;font-size:12px;min-height:34px}
-[data-dm=souq][lang=ar] .mfdm-pill,[data-dm=souq] .mfdm-pill[dir=rtl]{text-transform:none;letter-spacing:0;font-size:13px}
-[data-dm=souq] .mfdm-pill .mfdm-dot{border-radius:1px;transform:rotate(45deg);width:7px;height:7px;background:var(--c-accent,#C9962B);animation:none}
-[data-dm=souq] .mfdm-s .sec-h h2{text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;color:var(--dm-text2);font-family:"Inter",sans-serif;font-weight:700}
-[data-dm=souq][lang=ar] .mfdm-s .sec-h h2{text-transform:none;letter-spacing:0;font-size:14px;font-family:"IBM Plex Sans Arabic",sans-serif}
-[data-dm=souq] .mfdm-pick{gap:0;border:1px solid var(--dm-text);border-radius:4px;overflow:hidden}
-[data-dm=souq] .mfdm-opt{flex:1;min-height:48px;border-inline-end:1px solid var(--dm-text);font-size:14px;text-transform:uppercase;letter-spacing:.06em;background:var(--dm-surface)}
-[data-dm=souq][lang=ar] .mfdm-opt{text-transform:none;letter-spacing:0;font-size:15px}
-[data-dm=souq] .mfdm-opt:last-child{border-inline-end:0}
-[data-dm=souq] .mfdm-opt.on{background:var(--dm-text);color:var(--dm-surface)}
-[data-dm=souq] .mfdm-pd{border-top:1px solid var(--dm-line);padding-top:12px}
-[data-dm=souq] .mfdm-herocard{border-top:3px solid var(--c-accent,#C9962B)}
-[data-dm=souq] .mfdm-hero h2,[data-dm=souq] .mfdm-sh-h h2{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-weight:600}
-[data-dm=souq] .mfdm-lead{border-radius:22px 22px 6px 6px}
-[data-dm=souq] .mfdm-sheet{border-radius:10px 10px 0 0;border-top:3px solid var(--dm-brand)}
-[data-dm=souq] .mfdm-btn,[data-dm=souq] .mfdm-chip,[data-dm=souq] .mfdm-plat button,[data-dm=souq] .mfdm-x{border-radius:6px}
-[data-dm=souq] .mfdm-qa,[data-dm=souq] .mfdm-confirm{border-radius:6px}
-[data-dm=souq] .mfdm-banner{border-radius:8px;border:1px solid var(--dm-line);border-top:3px solid var(--dm-brand);box-shadow:0 10px 28px rgba(60,30,10,.16)}
-[data-dm=souq] .mfdm-tag{border-radius:3px}
 /* — Pro Ops (Copilot · WHOOP · Google Health/Fitbit · Phantom · Lloyds): segmented control, mono status chip, dense dark cards — */
 [data-dm=pro] .mfdm-pill{border-radius:3px;background:transparent;color:var(--dm-brand);border:1px solid var(--dm-brand);box-shadow:none;min-height:30px;padding:0 8px;font-family:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
 [data-dm=pro] .mfdm-pill[dir=rtl]{text-transform:none;letter-spacing:0;font-family:"IBM Plex Sans Arabic",sans-serif;font-size:12.5px}
@@ -423,9 +403,9 @@ function viewHTML(v){
   return null;
 }
 
-/* ---- MF runtime renderer (4 working themes) ---- */
-/* mode picker in each theme's own idiom: v3/B = list radios, Souq = outlined square segment, Pro Ops = segmented control, Fresh = selectable cards, C = action tiles */
-const PICK={souq:'chips',pro:'seg',fresh:'cards',c:'tiles'}[THEME]||'';
+/* ---- MF runtime renderer (3 working themes) ---- */
+/* mode picker in each theme's own idiom: v3/B = list radios, Pro Ops = segmented control, Fresh = selectable cards, C = action tiles */
+const PICK={pro:'seg',fresh:'cards',c:'tiles'}[THEME]||'';
 function pickHTML(sec){ const k=PICK, MI={off:'off',on:'mic',auto:'car'};
   const opts=sec.rows.map(r=>{ const id='mfdmp-'+r.v, on=P.mode===r.v;
     return `<label class="mfdm-opt${on?' on':''}" data-v="${r.v}" for="${id}"><input type="radio" name="mfdrv" id="${id}" value="${r.v}"${on?' checked':''}${k==='cards'?'':` aria-describedby="mfdmPd"`}>${k==='cards'||k==='tiles'?`<span class="mfdm-oi">${svg(MI[r.v],22)}</span>`:''}${k==='cards'?`<span class="mfdm-ob"><span class="mfdm-ot">${esc(r.t)}</span><span class="mfdm-os">${esc(r.s)}</span>${r.end?`<span class="mfdm-oe">${r.end}</span>`:''}</span><span class="mfdm-ocheck">${svg('check',16)}</span>`:`<span class="mfdm-ot">${esc(r.t)}</span>`}</label>`; }).join('');

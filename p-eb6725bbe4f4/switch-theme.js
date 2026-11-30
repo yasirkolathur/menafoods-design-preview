@@ -17,7 +17,6 @@ const LROLE={sales:'sales',van:'van',driver:'driver',store:'store',acct:'acct',a
 const SELLER={seller:'s.welcome',erp:'s.conn',sadmin:'a.sellers'};
 const TH=[
  {id:'redesign-v3',g:'t',e:'live',n:['Calm Commerce · v3','التجارة الهادئة · الإصدار 3'],tag:['Approved','معتمد'],m:LIVE},
- {id:'theme-souq-modern',g:'t',e:'live',n:['Souq Modern','السوق العصري'],m:LIVE},
  {id:'theme-pro-ops',g:'t',e:'live',n:['Pro Ops','العمليات الاحترافية'],m:LIVE},
  {id:'theme-fresh-market',g:'t',e:'live',seller:1,n:['Fresh Market','السوق الطازج'],m:Object.assign({},LIVE,SELLER)},
  {id:'direction-a-v2',g:'t',e:'a',ids:null,n:['Direction A v2 · Reorder-first','الاتجاه A الإصدار 2'],m:Object.assign({},AM,{rewards:'h.rewards',hub:'h.hub',cashbook:'cb.today'})},

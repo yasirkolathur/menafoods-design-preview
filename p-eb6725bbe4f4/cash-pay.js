@@ -365,14 +365,13 @@ function themeHref(id){
 }
 const THEME_LIST=[
   ['redesign-v3','Calm Commerce · v3','التجارة الهادئة · الإصدار 3'],
-  ['theme-souq-modern','Souq Modern','السوق العصري'],
   ['theme-pro-ops','Pro Ops','العمليات الاحترافية'],
   ['theme-fresh-market','Fresh Market','السوق الطازج'],
   ['direction-b','Direction B · Smart Basket','الاتجاه B · السلة الذكية'],
   ['direction-c','Direction C · Role Command Hubs','الاتجاه C · لوحات قيادة حسب الدور']
 ];
 function currentThemeId(){
-  const ids=['theme-souq-modern','theme-fresh-market','theme-pro-ops','redesign-v3','direction-a-v2','direction-a','direction-b','direction-c'];
+  const ids=['theme-fresh-market','theme-pro-ops','redesign-v3','direction-a-v2','direction-a','direction-b','direction-c'];
   const path=String(location.pathname||'');
   for(let i=0;i<ids.length;i++){ const id=ids[i]; if(path.indexOf('/'+id+'/')>-1||path.endsWith('/'+id)||new RegExp('/'+id+'([/?#]|$)').test(path)) return id; }
   if(window.MFSwitch&&typeof MFSwitch.THEME==='string'&&ids.indexOf(MFSwitch.THEME)>-1) return MFSwitch.THEME;
