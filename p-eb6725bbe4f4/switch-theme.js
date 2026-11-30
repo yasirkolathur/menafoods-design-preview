@@ -24,7 +24,7 @@ const TH=[
  {id:'direction-c',num:2,g:'t',e:'c',seller:1,n:['Direction C · Role Command Hubs','الاتجاه C · لوحات قيادة حسب الدور'],m:Object.assign({login:'auth/auth-phone',home:'customer/b-hub',catalog:'customer/b-catalog',cart:'customer/b-cart',orders:'customer/b-orders',credit:'customer/b-credit-status',sales:'sales/s-hub',van:'van/v-hub',driver:'driver/d-hub',store:'store/k-hub',acct:'accountant/a-hub',admin:'admin/m-hub',mgr:'manager/mgr-inbox',rewards:'customer/re-home',hub:'customer/bh-home',cashbook:'cashier/cb-today',care:'customer/cc-home',drive:'customer/b-drive',theme:'customer/b-theme'},SELLER)},
  {id:'theme-fresh-market',num:3,g:'t',e:'live',seller:1,n:['Fresh Market','السوق الطازج'],m:Object.assign({},LIVE,SELLER,{mgr:'m.inbox'})},
  {id:'theme-pro-ops',num:4,g:'t',e:'live',seller:1,n:['Pro Ops','العمليات الاحترافية'],m:Object.assign({},LIVE,SELLER,{mgr:'m.inbox'})},
- {id:'direction-a-v2',num:5,g:'t',e:'a',seller:1,ids:null,n:['Direction A v2 · Reorder-first','الاتجاه A الإصدار 2 · إعادة الطلب أولًا'],m:Object.assign({},AM,SELLER,{rewards:'h.rewards',hub:'h.hub',cashbook:'cb.today'})}
+ {id:'direction-a-v2',num:5,g:'t',e:'a',seller:1,ids:null,n:['Direction A v2 · Reorder-first','الاتجاه A الإصدار 2 · إعادة الطلب أولًا'],m:Object.assign({},AM,SELLER,{rewards:'h.rewards',hub:'h.hub',cashbook:'cb.today',mgr:'m.inbox',care:'cc.home'})}
 ];
 const CANON={
   seller:{id:'direction-c',route:'s.welcome',seller:1},
@@ -87,7 +87,7 @@ function pre(id){
   if(/^(s|c\.360|st)\./.test(id)||id==='c.360') return 'sales';
   if(/^v\./.test(id)) return 'van'; if(/^d\./.test(id)) return 'driver'; if(/^k\./.test(id)) return 'store';
   if(/^a\./.test(id)) return 'acct'; if(/^(h\.rewards|m\.loyalty|re\.|rx\.|rs\.|rm\.)/.test(id)) return 'rewards';
-  if(/^(m\.|ad\.)/.test(id)) return 'admin'; if(/^(h\.|bh\.)/.test(id)) return 'hub'; if(/^cb\./.test(id)) return 'cashbook'; if(/^cc\./.test(id)) return 'care';
+  if(/^m\.(inbox|case|portfolio|reports)$/.test(id)) return 'mgr'; if(/^(m\.|ad\.)/.test(id)) return 'admin'; if(/^(h\.|bh\.)/.test(id)) return 'hub'; if(/^cb\./.test(id)) return 'cashbook'; if(/^cc\./.test(id)) return 'care';
   if(/^(set\.theme|c\.theme|b-theme)$/.test(id)) return 'theme';
   return 'home';
 }

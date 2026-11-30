@@ -1,0 +1,21 @@
+/* Direction A v2 manager + customer care: A v2 layout, Direction C seller tokens on these screens only.
+   Does not restyle the rest of A v2 (optional item 6 skipped). Direction C seller.html is unchanged. */
+.app[data-screen="m.inbox"],
+.app[data-screen="m.case"],
+.app[data-screen="m.portfolio"],
+.app[data-screen="m.reports"],
+.app[data-screen^="cc."]{
+  --acc:#0B6E69;
+  --acc-strong:#095C58;
+  --acc-weak:#E6F3F2;
+  --acc-ink:#FFFFFF;
+  --ink:#0F1B2D;
+  --ink-2:#3B4A5E;
+  --ink-3:#56647A;
+  --r-sm:8px;
+  --r-md:10px;
+  --r-lg:12px;
+  --r-dialog:12px;
+  --focus:#1D4ED8;
+  --focus-on-dark:#8EB1FF;
+}

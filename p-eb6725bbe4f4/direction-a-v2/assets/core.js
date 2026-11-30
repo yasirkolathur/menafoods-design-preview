@@ -165,7 +165,7 @@ MF.render = () => {
   const chromeLess = sc.noChrome;
   const inner = `${S.view!=='desktop'?statusbar():''}<div class="sample-rb">${L('Sample data — fake businesses, prices and stock','بيانات تجريبية — منشآت وأسعار ومخزون وهمية')}</div>${off}
    <div class="app-body">${useSide&&!chromeLess&&navFor(sc).length?sideNav(sc):''}<div class="main">${chromeLess?'':appbar(sc)}<main class="content" id="content" aria-label="${L('Content','المحتوى')}">${body}</main>${primary(sc)}${!useSide&&!chromeLess?bottomNav(sc):''}${overlay(sc)}<div class="live" role="status" aria-live="polite" aria-atomic="true">${S.toast?`<div class="toast">${ic('check')}<span>${S.toast}</span><button class="tbtn" data-act="untoast">${L('Undo','تراجع')}</button></div>`:''}</div></div></div>${S.cmdk?cmdk():''}`;
-  dev.innerHTML = `<div class="app" lang="${S.lang}" dir="${S.lang==='ar'?'rtl':'ltr'}">${inner}</div>`;
+  dev.innerHTML = `<div class="app" data-screen="${sc.id}" lang="${S.lang}" dir="${S.lang==='ar'?'rtl':'ltr'}">${inner}</div>`;
   renderStudio(sc); syncHash();
   if (sc.after) sc.after(dev);
   MF.enhance(dev.querySelector('.app'));

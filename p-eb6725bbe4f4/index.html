@@ -167,7 +167,7 @@ const THEMES=[
   name:["Pro Ops","العمليات الاحترافية"],
   d:["Dark-first console for power users: dense rows, monospaced numbers, KPI grids, live sync strip and 3-column tablet. Same features as the other modes.","واجهة تشغيل داكنة للمستخدمين المحترفين: صفوف كثيفة وأرقام أحادية المسافة وشبكات مؤشرات وشريط مزامنة و3 أعمدة على الجهاز اللوحي. الميزات نفسها كما في الأنماط الأخرى."],
   dark:1},
- {num:5,id:"direction-a-v2",href:"direction-a-v2/index.html",n:93,badges:[],
+ {num:5,id:"direction-a-v2",href:"direction-a-v2/index.html",n:99,badges:[],
   name:["Direction A v2 · Reorder-first","الاتجاه A الإصدار 2 · إعادة الطلب أولًا"],
   d:["Reorder-first layout with smart basket, credit, cash book and growth hub. Same features as the other modes.","تخطيط يبدأ بإعادة الطلب مع سلة ذكية وائتمان ودفتر صندوق ومركز نمو. الميزات نفسها كما في الأنماط الأخرى."]}
 ];
@@ -206,9 +206,9 @@ function appsFor(t){
     customer:{href:aH("b.home")}, seller:{href:sellA2()}, driver:{href:aH("d.route")},
     sales:{href:aH("s.customers")}, admin:{href:aH("m.approvals")}, store:{href:aH("k.picklist")},
     acct:{href:aH("a.approvals")}, van:{href:aH("v.route")},
-    mgr:{href:liveH("redesign-v3","m.inbox","mgr"),via:"v3"},
+    mgr:{href:aH("m.inbox")},
     cashier:{href:aH("cb.today")}, rewards:{href:aH("h.rewards")}, hub:{href:aH("h.hub")},
-    expenses:{href:aH("h.expenses")}, care:{href:liveH("redesign-v3","cc.home","owner"),via:"v3"},
+    expenses:{href:aH("h.expenses")}, care:{href:aH("cc.home")},
     erp:{href:erpA2()}
   };
 }
