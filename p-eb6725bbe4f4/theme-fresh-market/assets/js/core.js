@@ -215,7 +215,9 @@ function render(focus){
  const lang = P.lang || devLang(); AR = lang==='ar';
  let id = P.id; if(!MF.SCR[id]) id = 'b.home';
  const def = MF.SCR[id];
- const role = MF.ROLES[P.role] ? P.role : def.r[0];
+ /* def.r is a space-separated string ('owner sales'), or '_off' for retired screens: pick the first real role in it (never a single character) and fall back to owner, so a retired screen shows the normal "no access" state instead of throwing. */
+ const _rl = (Array.isArray(def.r)?def.r.join(' '):String(def.r||'')).split(/[\s,]+/).filter(Boolean);
+ const role = MF.ROLES[P.role] ? P.role : (_rl.find(x=>MF.ROLES[x]) || 'owner');
  const plat = ['pwa','ios','android'].includes(P.plat)?P.plat:'pwa';
  const size = P.size || (innerWidth>=900?'tablet':'phone');
  const theme = P.theme || (MF.DEFAULT_THEME || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));

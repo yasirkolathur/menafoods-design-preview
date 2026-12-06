@@ -53,7 +53,7 @@ function render(){
   document.title=`MENAFoods · ${L(sc.title[0],sc.title[1])} · Direction C`;
   const active=navRoot(); const isRoot=role.nav.some(n=>n[4]===S.screen);
   const back = (!isRoot && (sc.back || (active&&active[4]))) || '';
-  const navBtns = role.nav.map(n=>`<button class="${active&&active[0]===n[0]?'on':''}" data-go="${n[4]}" aria-label="${L(n[2],n[3])}">${S.plat==='android'?`<span class="pill">${ic(n[1])}</span>`:ic(n[1])}<span>${L(n[2],n[3])}</span>${n[5]?`<span class="badge">${n[5]}</span>`:''}</button>`).join('');
+  const navBtns = role.nav.map(n=>`<button class="${active&&active[0]===n[0]?'on':''}" data-go="${n[4]}">${S.plat==='android'?`<span class="pill">${ic(n[1])}</span>`:ic(n[1])}<span>${L(n[2],n[3])}</span>${n[5]?`<span class="badge">${n[5]}</span>`:''}</button>`).join('');
   const fab = sc.fab ? (S.plat==='android'?`<button class="fab" ${sc.fab[3]?`data-go="${sc.fab[3]}"`:'data-act="save"'}>${ic(sc.fab[0])}${L(sc.fab[1],sc.fab[2])}</button>`:'') : '';
   const iosTrail = sc.fab && S.plat==='ios' ? `<button class="iconbtn" style="color:var(--brand)" ${sc.fab[3]?`data-go="${sc.fab[3]}"`:''} aria-label="${L(sc.fab[1],sc.fab[2])}">${ic(sc.fab[0])}</button>` : '';
   const notifGo = S.role==='customer'?'b-notifs':(role.nav[0]||[])[4]||'';
@@ -64,8 +64,8 @@ function render(){
     <div class="sample-ribbon">${L('Sample data — prototype, not real prices or stock','بيانات تجريبية — نموذج أولي، ليست أسعاراً أو مخزوناً حقيقياً')}</div>
     <header class="topbar">${back?`<button class="iconbtn" data-go="${back}" aria-label="${L('Back','رجوع')}">${ic(S.plat==='ios'?'back':'back')}</button>`:(role.nav.length?'':'<div class="logo">MF</div>')}
      <div class="title">${S.plat==='ios'&&!back&&role.nav.length?'':title}</div>
-     ${iosTrail}<button class="langbtn" data-act="lang-toggle" aria-label="Language">${S.lang==='ar'?'EN':'ع'}</button>
-     ${role.nav.length?`<button class="iconbtn" data-go="${notifGo}" aria-label="${L('Notifications','الإشعارات')}">${ic('bell')}<span class="dot">3</span></button>`:''}</header>
+     ${iosTrail}<button class="langbtn" data-act="lang-toggle" aria-label="${S.lang==='ar'?'EN':'ع'} · ${L('Switch language','تغيير اللغة')}">${S.lang==='ar'?'EN':'ع'}</button>
+     ${role.nav.length?`<button class="iconbtn" data-go="${notifGo}" aria-label="${L('Notifications','الإشعارات')} 3">${ic('bell')}<span class="dot">3</span></button>`:''}</header>
     ${S.state==='offline'?`<div class="offbar">${ic('wifioff','sm')}${L('Offline · changes will sync automatically','دون اتصال · ستتم مزامنة التغييرات تلقائياً')}<button data-act="retry">${L('Retry','أعد')}</button></div>`:''}
     <main class="content" id="content">${S.plat==='ios'?`<h1 class="largetitle">${title}</h1>`:''}${body(sc)}</main>
     ${role.nav.length?`<nav class="bottomnav">${navBtns}</nav>`:''}${S.state==='default'||S.state==='offline'?fab:''}
@@ -93,7 +93,7 @@ document.addEventListener('click',e=>{
     const msg={add:L('Added to cart','أُضيف للسلة'),submit:L('Sent','تم الإرسال'),confirm:L('Confirmed','تم التأكيد'),save:L('Saved','تم الحفظ'),deliver:L('Delivered · POD saved','تم التسليم · حُفظ الإثبات'),send:L('Sent on WhatsApp','أُرسل عبر واتساب')}[k]||L('Done','تم');
     return toast(S.state==='offline'?L('Queued offline · ','في الانتظار · ')+msg:msg); }
   const q=e.target.closest('[data-q]'); if(q){ e.stopPropagation(); const sp=q.parentElement.querySelector('span'); sp.textContent=Math.max(0,(+sp.textContent||0)+(+q.dataset.q)); return; }
-  const f=e.target.closest('[data-filter],[data-tab],[data-seg]'); if(f){ [...f.parentElement.children].forEach(c=>c.classList.remove('on')); f.classList.add('on'); return; }
+  const f=e.target.closest('[data-filter],[data-tab],[data-seg]'); if(f){ [...f.parentElement.children].forEach(c=>{c.classList.remove('on'); if(c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed','false');}); f.classList.add('on'); if(f.hasAttribute('aria-pressed')) f.setAttribute('aria-pressed','true'); return; }
   if(g){ e.preventDefault(); go(g.dataset.go); }
 });
 function applyHash(){ const h=parseHash(); initLang(h); if(h.p) S.plat=h.p; if(h.r&&ROLES[h.r]) S.role=h.r; if(h.s&&byId(h.s)) S.screen=h.s; else S.screen=screensFor(S.role)[0]; S.state=h.st||'default'; S.variant=h.v||null; S.shot=!!h.shot; render(); }

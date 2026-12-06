@@ -145,13 +145,11 @@ const host=document.createElement('div'); host.id='mf-switch'; host.setAttribute
 const root=host.attachShadow({mode:'open'});
 const CSS=`:host{all:initial}
 *{box-sizing:border-box}
-.fab{position:fixed;z-index:2147483600;inset-inline-start:0;top:calc(50% - 22px);min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:6px;padding:0 10px 0 8px;border:1px solid #0A6B4F;background:#0A6B4F;color:#fff;font:600 14px/1.2 Inter,"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);border-radius:0;border-start-end-radius:12px;border-end-end-radius:12px}
-.fab.end{inset-inline-start:auto;inset-inline-end:0;border-radius:0;border-start-start-radius:12px;border-end-start-radius:12px}
-.fab.desk{border-radius:999px;inset-inline-start:16px;padding:0 16px 0 12px}
-.fab.desk.end{inset-inline-start:auto;inset-inline-end:16px}
+.bar{position:fixed;z-index:2147483600;inset-inline:0;bottom:0;height:var(--mf-bar,52px);display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 8px;background:#10231D;border-top:1px solid #0A6B4F;box-sizing:border-box}
+.fab{position:relative;min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:6px;padding:0 16px 0 12px;border:1px solid #0A6B4F;background:#0A6B4F;color:#fff;font:600 14px/1.2 Inter,"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif;cursor:pointer;box-shadow:none;border-radius:999px}
 .fab svg{width:20px;height:20px;flex:none}
 .fab .lbl{white-space:nowrap}
-@media (max-width:899px){.fab{font-size:12px;max-width:145px}.fab .lbl{white-space:normal}}
+@media (max-width:899px){.fab{font-size:13px;max-width:100%}}
 .fab:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #F0B35A;outline-offset:2px}
 .scrim{position:fixed;inset:0;z-index:2147483601;background:rgba(10,16,13,.55);display:none}
 .dlg{position:fixed;z-index:2147483602;inset-block:0;inset-inline-start:0;width:min(420px,100vw);background:#fff;color:#16201B;display:none;flex-direction:column;font:400 15px/1.45 Inter,"IBM Plex Sans Arabic","Noto Sans Arabic",system-ui,sans-serif;box-shadow:0 0 40px rgba(0,0,0,.3)}
@@ -184,7 +182,7 @@ a small{display:block;color:#4A5650;font-size:12.5px;font-weight:400}
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>';
 const CHK='<svg class="chk" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let opener=null, lastPlace='';
+let opener=null;
 function build(){
   const L=lang(), i=L==='ar'?1:0, h=here(); const tr=(en,ar)=>i?ar:en;
   host.setAttribute('dir',i?'rtl':'ltr'); host.setAttribute('lang',L);
@@ -194,7 +192,7 @@ function build(){
   const ml=mods(cur||TH[0],L);
   const modName=MOD[h.mod]?MOD[h.mod][i]:'';
   root.innerHTML=`<style>${CSS}</style>
-  <button class="fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mfdlg" title="${esc(lab)}">${ICON}<span class="lbl">${esc(lab)}</span></button>
+  <div class="bar"><button class="fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mfdlg" title="${esc(lab)}">${ICON}<span class="lbl">${esc(lab)}</span></button></div>
   <div class="scrim" part="scrim"></div>
   <div class="dlg" id="mfdlg" role="dialog" aria-modal="true" aria-labelledby="mfh">
    <div class="hd"><h2 id="mfh">${esc(lab)}</h2><button class="x" type="button" aria-label="${esc(tr('Close','إغلاق'))}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -206,7 +204,6 @@ function build(){
     <p class="note">${esc(tr('Design preview · sample data only.','معاينة تصميم · بيانات تجريبية فقط.'))}</p>
    </div></div>`;
   const fab=root.querySelector('.fab'), dlg=root.querySelector('.dlg');
-  if(lastPlace){ const [sd,yy]=lastPlace.split('|'); fab.classList.toggle('end',sd==='end'); fab.classList.toggle('desk',innerWidth>=900); fab.style.top=yy+'px'; fab.style.bottom='auto'; }
   fab.addEventListener('click',()=>open());
   root.querySelector('.x').addEventListener('click',close);
   root.querySelector('.scrim').addEventListener('click',close);
@@ -220,27 +217,25 @@ function open(){ build(); host.setAttribute('open',''); const fab=root.querySele
   hideOthers(true); const c=root.querySelector('a[aria-current="page"]')||root.querySelector('.x'); c&&c.focus(); }
 function close(){ host.removeAttribute('open'); const fab=root.querySelector('.fab'); fab&&fab.setAttribute('aria-expanded','false'); hideOthers(false); fab&&fab.focus(); }
 function hideOthers(on){ [...document.body.children].forEach(el=>{ if(el===host) return; if(on){ if(!el.hasAttribute('inert')){ el.setAttribute('inert',''); el.dataset.mfInert='1'; } } else if(el.dataset.mfInert){ el.removeAttribute('inert'); delete el.dataset.mfInert; } }); }
-/* keep the control off buttons, links, fields and text: try a few docking spots, pick the clearest */
-const INTER='a,button,input,select,textarea,label,summary,iframe,[role=button],[role=tab],[role=link],[role=switch],[role=checkbox],[tabindex]:not([tabindex="-1"]),[data-act],[data-go],[onclick]';
-function score(x,y,w,h){ let sc=0; for(const fx of [.1,.5,.9]) for(const fy of [.15,.5,.85]){ const px=x+w*fx, py=y+h*fy; if(px<0||py<0||px>=innerWidth||py>=innerHeight){ sc+=50; continue; }
-  const el=document.elementFromPoint(px,py); if(!el||el===host) continue; if(el.closest(INTER)) sc+=10; else if([...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())) sc+=2; } return sc; }
-function place(force){ const f=root.querySelector('.fab'); if(!f||host.hasAttribute('open')||!host.isConnected) return;
-  const W=innerWidth,H=innerHeight, desk=W>=900; f.classList.toggle('desk',desk);
-  const w=f.offsetWidth||44, h=f.offsetHeight||44, m=desk?16:0;
-  const ys=desk?[H-16-h,H*.5-h/2,H*.3,H*.7,72]:[H*.5-h/2,H*.4,H*.6,H*.3,H*.7,H*.22,H*.78];
-  const sides=desk?['end','start']:['start','end']; const rtl=host.getAttribute('dir')==='rtl';
-  const prevVis=f.style.visibility; f.style.visibility='hidden';
-  const at=(side,y)=>{ const left=(side==='start')!==rtl; return score(left?m:W-m-w,y,w,h); };
-  let cur=null; if(lastPlace&&!force){ const [sd,yy]=lastPlace.split('|'); cur={side:sd,y:+yy,s:at(sd,+yy)}; }
-  let best=null; if(!cur||cur.s>0){ for(const y of ys){ for(const side of sides){ const sc=at(side,Math.round(y)); if(!best||sc<best.s) best={side,y:Math.round(y),s:sc}; if(sc===0) break; } if(best&&best.s===0) break; } }
-  f.style.visibility=prevVis;
-  const pick=cur&&(!best||cur.s<=best.s)?cur:best; if(!pick) return;
-  const key=pick.side+'|'+pick.y; if(key===lastPlace) return; lastPlace=key;
-  f.classList.toggle('end',pick.side==='end'); f.style.top=pick.y+'px'; f.style.bottom='auto';
-}
+/* The control lives in its own reserved strip at the bottom edge, so it never sits on a button, link, field or text.
+   Reserve the strip: pad the document, and lift anything fixed to the bottom edge (tab bars, action docks, floating buttons) above it. */
+const BAR=52;
+function ensureStyle(){ if(document.getElementById('mf-switch-pad')||!document.head) return;
+  const st=document.createElement('style'); st.id='mf-switch-pad';
+  st.textContent=`html{--mf-bar:${BAR}px;padding-bottom:${BAR}px!important}[data-mf-lift]{translate:0 -${BAR}px!important}`;
+  document.head.appendChild(st); }
+function lift(){ const H=innerHeight, W=innerWidth, seen=new Set(), y0=Math.floor(H*.55);
+  /* every fixed control in the lower part of the screen (tab bar, action dock stacked above it, floating buttons, toasts) moves up by the strip height together, so their order and spacing stay as designed */
+  for(let y=y0;y<H;y+=14) for(let x=6;x<W;x+=Math.max(24,Math.round(W/14))){
+    for(const el0 of document.elementsFromPoint(x,y)){ if(el0===host) continue;
+      for(let el=el0;el&&el!==document.body&&el!==document.documentElement;el=el.parentElement){
+        if(seen.has(el)||el.hasAttribute('data-mf-lift')) continue; seen.add(el);
+        const cs=getComputedStyle(el); if(cs.position!=='fixed'&&!(cs.position==='sticky'&&cs.bottom!=='auto')) continue;
+        const r=el.getBoundingClientRect(); if(r.bottom>y0&&r.height<=H*.6) el.setAttribute('data-mf-lift','1'); } } } }
+function place(){ if(!host.isConnected) return; ensureStyle(); if(!host.hasAttribute('open')) lift(); }
 window.MFSwitch={open,close,here,place,dest:(id)=>dest(TH.find(t=>t.id===id),here(),lang()),themes:TH.map(t=>t.id),list:()=>TH.map(t=>({id:t.id,n:t.n,tag:t.tag,g:t.g})),lang,THEME};
-function mount(){ watchAppLang(); if(!document.body) return; if(!host.isConnected) document.body.appendChild(host); if(!host.hasAttribute('open')){ lastPlace=''; build(); setTimeout(()=>place(true),60); } }
-let tm=0; const re=()=>{ clearTimeout(tm); tm=setTimeout(()=>{ if(!host.hasAttribute('open')) build(); if(!host.isConnected) document.body.appendChild(host); setTimeout(()=>place(false),80); },160); };
+function mount(){ watchAppLang(); if(!document.body) return; if(!host.isConnected) document.body.appendChild(host); if(!host.hasAttribute('open')){ build(); ensureStyle(); setTimeout(()=>place(),60); } }
+let tm=0; const re=()=>{ clearTimeout(tm); tm=setTimeout(()=>{ if(!host.hasAttribute('open')) build(); if(!host.isConnected) document.body.appendChild(host); setTimeout(()=>place(),80); },160); };
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount); else mount();
 window.addEventListener('hashchange',re); window.addEventListener('load',re);
 // apps that rewrite <body> or switch language without a hash change
@@ -250,10 +245,12 @@ function watchAppLang(){ const v=document.getElementById('viewer'); if(!v||v.__m
   v.__mfLangObs=new MutationObserver(re);
   v.__mfLangObs.observe(v,{attributes:true,attributeFilter:['lang','dir','data-ui-dir'],childList:true,subtree:true}); }
 watchAppLang();
-const watchBody=()=>{ if(document.body) new MutationObserver(()=>{ if(!host.isConnected) mount(); }).observe(document.body,{childList:true}); };
+const watchBody=()=>{ if(document.body) new MutationObserver(()=>{ if(!host.isConnected) mount(); }).observe(document.body,{childList:true});
+  /* re-lift bottom-fixed controls right after any re-render so nothing is ever left under the strip */
+  let lt=0; if(document.body) new MutationObserver(()=>{ if(lt) return; lt=setTimeout(()=>{ lt=0; place(); },30); }).observe(document.body,{childList:true,subtree:true}); };
 if(document.body) watchBody(); else document.addEventListener('DOMContentLoaded',watchBody);
-setInterval(()=>{ if(document.body&&!host.isConnected) mount(); else place(false); },1500);
-window.addEventListener('resize',()=>{ clearTimeout(tm); tm=setTimeout(()=>{ lastPlace=''; place(true); },200); });
+setInterval(()=>{ if(document.body&&!host.isConnected) mount(); else place(); },1500);
+window.addEventListener('resize',()=>{ clearTimeout(tm); tm=setTimeout(()=>{ place(); },200); });
 LIVE.theme='set.theme';
 { const tb=TH.find(x=>x.id==='direction-b'); if(tb&&tb.m) tb.m.theme='c.theme';
   const tc=TH.find(x=>x.id==='direction-c'); if(tc&&tc.m) tc.m.theme='customer/b-theme'; }

@@ -377,7 +377,7 @@ select.inp{appearance:auto}
 /* tablet */
 .tablet .shell{display:flex;min-height:100vh}
 .tablet .pane{flex:1;min-width:0}
-.tablet .nb.rail{position:sticky;top:0;height:100vh;flex:none;flex-direction:column;justify-content:flex-start;gap:6px;width:92px;padding:20px 6px;background:var(--c-surface);border-inline-end:1px solid var(--c-border)}
+.tablet .nb.rail{position:sticky;top:0;height:calc(100vh - var(--mf-bar,0px));flex:none;flex-direction:column;justify-content:flex-start;gap:6px;width:92px;padding:20px 6px;background:var(--c-surface);border-inline-end:1px solid var(--c-border)}
 .tablet .nb.rail .brand{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin:0 auto 14px;background:var(--c-brand);color:var(--c-text-on-brand)}
 .tablet .nb.rail .tab{flex:0;min-height:64px}
 .plat-ios.tablet .nb.rail{width:240px;padding:24px 12px;background:var(--c-surface-2)}

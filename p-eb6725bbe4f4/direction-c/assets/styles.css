@@ -7,13 +7,13 @@
   /* Brand */
   --brand:#0B6E69; --brand-600:#095C58; --brand-50:#E6F3F2; --brand-100:#CBE7E4;
   --accent:#E8A317; --accent-50:#FDF4DF;
-  --ink:#0F1B2D; --ink-2:#3B4A5E; --ink-3:#6B7A90; --line:#E3E8EF; --line-2:#CFD7E2;
+  --ink:#0F1B2D; --ink-2:#3B4A5E; --ink-3:#5F6C80; --line:#E3E8EF; --line-2:#CFD7E2;
   --bg:#F3F5F8; --card:#FFFFFF; --nav:#0F1B2D;
   /* Status system (Direction C core) */
   --s-new:#1D4ED8; --s-new-bg:#E6EEFE;
   --s-prog:#6D28D9; --s-prog-bg:#F0E9FE;
   --s-wait:#A15C07; --s-wait-bg:#FEF1D6;
-  --s-ok:#157F3B; --s-ok-bg:#DDF5E5;
+  --s-ok:#157C3A; --s-ok-bg:#DDF5E5;
   --s-bad:#B42318; --s-bad-bg:#FDE4E1;
   --s-hold:#475569; --s-hold-bg:#E9EEF4;
   --s-off:#4338CA; --s-off-bg:#E8E7FB;
@@ -28,7 +28,7 @@
   --shadow:0 1px 2px rgba(15,27,45,.06),0 2px 8px rgba(15,27,45,.05);
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0;min-height:100%}
 body{font-family:var(--f-en);font-size:15px;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 html[lang=ar] body{font-family:var(--f-ar);font-size:16px;line-height:1.7}
 html[lang=ar] *{letter-spacing:0!important}
@@ -207,7 +207,7 @@ svg.i.lg{width:28px;height:28px}
 .state h2{margin:0;font-size:18px} .state p{margin:0;color:var(--ink-3);max-width:340px;font-size:14px}
 .offbar{position:sticky;top:56px;z-index:15;background:var(--s-off);color:#fff;font-size:12.5px;padding:7px 14px;display:flex;gap:8px;align-items:center}
 .offbar button{margin-inline-start:auto;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:6px;padding:2px 8px;font-size:12px}
-.queued{opacity:.92;border-style:dashed!important}
+.queued{opacity:.97;border-style:dashed!important}
 /* Overlays */
 .scrim{position:fixed;inset:0;background:rgba(15,27,45,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--card);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:10px 18px 26px;display:flex;flex-direction:column;gap:12px;max-height:88vh;overflow:auto}
@@ -272,7 +272,7 @@ html[lang=ar].plat-ios .sec-h h3{font-size:14px}
 /* ---------- Desktop (≥ 900px): ops-centre layout ---------- */
 @media (min-width:900px){
   .app{flex-direction:row}
-  .sidenav{display:flex;flex-direction:column;gap:4px;width:232px;flex:none;background:var(--nav);color:#C9D3E0;padding:14px 10px;position:sticky;top:0;height:100vh}
+  .sidenav{display:flex;flex-direction:column;gap:4px;width:232px;flex:none;background:var(--nav);color:#C9D3E0;padding:14px 10px;position:sticky;top:0;height:calc(100vh - var(--mf-bar,0px))}
   .sidenav .brand{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;padding:4px 8px 14px}
   .sidenav button{border:0;background:none;color:inherit;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;font-size:14px;text-align:start;position:relative}
   .sidenav button.on{background:rgba(255,255,255,.1);color:#fff;font-weight:600}

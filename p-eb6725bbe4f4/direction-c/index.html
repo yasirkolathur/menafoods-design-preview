@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:"MF Latin";src:url(assets/fonts/IBMPlexSans.ttf);font-weight:100 700}
 *{box-sizing:border-box} body{margin:0;font-family:"MF Latin",system-ui,sans-serif;background:#E9EDF2;color:#0F1B2D;font-size:13px}
-.shell{display:grid;grid-template-columns:300px 1fr;height:100vh}
+.shell{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - var(--mf-bar,0px))}
 aside{background:#0F1B2D;color:#C9D3E0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
 aside h1{color:#fff;font-size:15px;margin:0} aside .sub{font-size:11.5px;opacity:.7}
 .ctl label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-bottom:4px}

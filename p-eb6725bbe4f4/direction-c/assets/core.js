@@ -88,7 +88,7 @@ function sla(mins, total=240){ const tone = mins<0?'bad':(mins/total<.25?'wait':
   return `<span class="sla ${tone}" data-sla="${mins}">${ic('clock','sm')}${mins<0?L('Late ','متأخر '):''}${ltr(v)}${mins<0?'':L(' left',' متبقٍ')}</span>`; }
 const kpi = (l,v,s='',tone='',go='') => `<button class="kpi ${tone}" ${go?`data-go="${go}"`:''}><span class="l">${l}</span><span class="v">${v}</span>${s?`<span class="s">${s}</span>`:''}</button>`;
 function qi(o){ // queue item
-  const inner = `<div class="qi tone-${o.tone||'new'} ${o.queued?'queued':''}" ${o.go?`data-go="${o.go}"`:''} role="button">
+  const inner = `<div class="qi tone-${o.tone||'new'} ${o.queued?'queued':''}" ${o.go?`data-go="${o.go}"`:''} ${o.act?'':'role="button"'}>
    <div class="ic">${ic(o.icon||'inbox')}</div>
    <div class="grow"><div class="t">${o.t}</div>${o.s?`<div class="s">${o.s}</div>`:''}
      <div class="meta">${o.chips||''}${o.sla!==undefined?sla(o.sla,o.total):''}${o.queued?chip('off',L('Queued offline','في قائمة الانتظار')):''}</div></div>
@@ -115,7 +115,7 @@ const agingBar = b => { const tot=b.reduce((a,x)=>a+x,0); const c=['--ag0','--ag
   return `<div class="agingbar" dir="ltr">${b.map((v,i)=>`<span style="width:${v/tot*100}%;background:var(${c[i]})"></span>`).join('')}</div>
   <div class="legend">${[L('Current','جاري'),'1–30','31–60','61–90','90+'].map((x,i)=>`<span><i style="background:var(${c[i]})"></i>${x} · ${money(b[i])}</span>`).join('')}</div>`; };
 const qtyCtl = (n) => `<span class="qty" dir="ltr"><button data-q="-1" aria-label="-">−</button><span>${n}</span><button data-q="1" aria-label="+">+</button></span>`;
-const filters = (arr, on=0) => `<div class="filters" role="tablist">${arr.map((f,i)=>`<button class="${i===on?'on':''}" data-filter>${f[0]}${f[1]!==undefined?`<span class="n">${f[1]}</span>`:''}</button>`).join('')}</div>`;
+const filters = (arr, on=0) => `<div class="filters" role="group" aria-label="${L('Filters','عوامل التصفية')}">${arr.map((f,i)=>`<button class="${i===on?'on':''}" data-filter aria-pressed="${i===on}">${f[0]}${f[1]!==undefined?`<span class="n">${f[1]}</span>`:''}</button>`).join('')}</div>`;
 const tabs = (arr, on=0) => `<div class="tabs">${arr.map((t,i)=>`<button class="${i===on?'on':''}" data-tab>${t}</button>`).join('')}</div>`;
 const seg = (arr,on=0) => `<div class="seg">${arr.map((t,i)=>`<button class="${i===on?'on':''}" data-seg>${t}</button>`).join('')}</div>`;
 const thumb = (n='box') => `<div class="thumb">${ic(n)}</div>`;

@@ -37,7 +37,7 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .money{white-space:nowrap;unicode-bidi:isolate;direction:ltr;display:inline-block}
 
 /* ============ STUDIO SHELL ============ */
-.studio{display:grid;grid-template-columns:272px 1fr;grid-template-rows:auto 1fr;height:100vh}
+.studio{display:grid;grid-template-columns:272px 1fr;grid-template-rows:auto 1fr;height:calc(100vh - var(--mf-bar,0px))}
 .sbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;background:#161614;color:#EDEDE8;font-size:13px}
 .sbar .brand{font-weight:600;letter-spacing:.2px;margin-inline-end:8px}
 .sbar .brand small{color:#9A9A93;font-weight:400}

@@ -10,7 +10,7 @@
 @font-face{font-family:"Inter";src:url(assets/fonts/Inter-Var.ttf) format("truetype");font-weight:100 900}
 @font-face{font-family:"Readex Pro";src:url(assets/fonts/IBMPlexSansCondensed-SemiBold.ttf) format("truetype");font-weight:600}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:14px/1.45 Inter,system-ui,sans-serif;background:#E9E6DD;color:#141613;display:grid;grid-template-columns:300px 1fr;height:100vh;overflow:hidden}
+body{font:14px/1.45 Inter,system-ui,sans-serif;background:#E9E6DD;color:#141613;display:grid;grid-template-columns:300px 1fr;height:calc(100vh - var(--mf-bar,0px));overflow:hidden}
 aside{background:#fff;border-inline-end:1px solid #DEDAD0;display:flex;flex-direction:column;min-height:0}
 .hd{padding:16px 16px 10px}
 h1{font:600 18px/1.3 "Readex Pro",Inter,sans-serif}
